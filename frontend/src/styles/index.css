@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nexora Solutions Brand Palette */
+  --color-primary: #0F172A;
+  --color-midnight: #0B1120;
+  --color-secondary: #4F46E5;
+  --color-accent-sky: #38BDF8;
+  --color-tertiary: #38BDF8;
+
+  /* Crisp Workspace Surfaces */
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-text-main: #0F172A;
+  --color-text-muted: #64748B;
+
+  /* Semantic Parcel Status Tokens */
+  --color-status-registered-bg: #F1F5F9;
+  --color-status-registered-text: #475569;
+  --color-status-intransit-bg: #F0F9FF;
+  --color-status-intransit-text: #0369A1;
+  --color-status-arrived-bg: #ECFDF5;
+  --color-status-arrived-text: #047857;
+  --color-status-collected-bg: #EEF2FF;
+  --color-status-collected-text: #4338CA;
+
+  /* Nexora Typography System */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-numeric: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 8px;
+  --radius-control: 6px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-text-main);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
