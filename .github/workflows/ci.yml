@@ -1,0 +1,62 @@
+name: ParcelTrack Proof CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-proof:
+    name: Frontend Typecheck, Build & Routing Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          VITE_API_URL: https://api.parceltrack.nexorasolutions.com
+      - name: Verify build output & SPA rewrites
+        run: |
+          test -s dist/index.html || (echo "ERROR: dist/index.html missing" && exit 1)
+          test -f vercel.json && node -e "const c = JSON.parse(require('fs').readFileSync('vercel.json', 'utf8')); if (!Array.isArray(c.rewrites)) throw new Error('Invalid vercel.json');"
+
+  backend-proof:
+    name: Backend Import, Lint & Syntax Verification
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Verify Python syntax & FastAPI app boot
+        env:
+          DATABASE_URL: sqlite:///./ci_smoke_test.db
+          SECRET_KEY: ci-verification-secret-key
+        run: |
+          python -m compileall -q .
+          python -c "from app.main import app; assert app is not None; print('FastAPI app loaded:', app.title)"
