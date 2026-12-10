@@ -99,17 +99,19 @@ export default function TrackingPage() {
     <div className="space-y-8 w-full py-4">
       {/* Hero Header */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-secondary text-xs font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 text-xs font-semibold tracking-wide">
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
           Public Tracking Portal
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-primary tracking-tight">
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
           Track your parcel, <br className="hidden sm:inline" />
-          every step of the way.
+          <span className="bg-gradient-to-r from-[#4F46E5] to-[#38BDF8] bg-clip-text text-transparent">
+            every step of the way.
+          </span>
         </h1>
 
-        <p className="text-sm text-text-muted leading-relaxed">
+        <p className="text-sm text-slate-500 leading-relaxed">
           Enter your unique tracking code to follow consignment progression across inter-city transit corridors.
         </p>
       </div>
@@ -143,7 +145,7 @@ export default function TrackingPage() {
               type="button"
               onClick={() => performLookup(parcel.tracking_id)}
               disabled={isLoading}
-              className="inline-flex items-center gap-1 text-secondary hover:underline font-semibold cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-500 hover:underline font-semibold cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               <span>Refresh Status</span>

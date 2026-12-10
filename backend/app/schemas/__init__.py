@@ -7,6 +7,10 @@ from app.schemas.parcel import (
     ParcelTrackingResponse,
     StatusHistoryResponse,
 )
+from app.schemas.pilot_request import (
+    PilotRequestCreate,
+    PilotRequestOut,
+)
 
 __all__ = [
     "ParcelStatus",
@@ -16,4 +20,6 @@ __all__ = [
     "ParcelTrackingResponse",
     "StatusHistoryResponse",
     "DashboardStatsResponse",
+    "PilotRequestCreate",
+    "PilotRequestOut",
 ]

@@ -28,8 +28,8 @@ export default function AgencyLayout() {
         </main>
 
         {/* Minimal Agency Footer */}
-        <footer className="py-3 px-6 text-center text-xs text-text-muted border-t border-border bg-surface">
-          ParcelTrack Cameroon • Agency Logistics Portal • Branch: <code className="font-mono font-semibold">backup-demo-ui</code>
+        <footer className="py-3 px-6 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
+          ParcelTrack &bull; Powered by Nexora Solutions
         </footer>
       </div>
     </div>

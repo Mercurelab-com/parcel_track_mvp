@@ -147,10 +147,10 @@ export default function RegisterParcelPage() {
   };
 
   const inputClass = (field) =>
-    `w-full h-10 rounded-[4px] bg-surface text-sm text-text-main placeholder:text-text-muted/70 border transition-all focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary disabled:opacity-60 ${
+    `w-full h-10 rounded-lg bg-white text-sm text-slate-900 placeholder:text-slate-400 border transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 disabled:opacity-60 ${
       fieldErrors[field]
         ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-        : 'border-border'
+        : 'border-slate-200'
     }`;
 
   if (createdParcel) {
@@ -167,24 +167,24 @@ export default function RegisterParcelPage() {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header Banner */}
-      <section className="bg-surface p-5 sm:p-6 rounded-[8px] border border-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <Link
             to="/parcels"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-500 hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Parcels</span>
           </Link>
-          <h1 className="text-2xl font-bold text-primary tracking-tight">
+          <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
             Register New Parcel
           </h1>
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-slate-500">
             Record sender, recipient, route, and package contents to issue a tracking code.
           </p>
         </div>
 
-        <div className="w-11 h-11 rounded-[8px] bg-surface-low border border-border flex items-center justify-center text-primary flex-shrink-0">
+        <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 flex-shrink-0">
           <PackagePlus className="w-5 h-5" />
         </div>
       </section>
@@ -205,7 +205,7 @@ export default function RegisterParcelPage() {
                   Consignor depositing the parcel
                 </p>
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] bg-surface-low text-text-muted">
+              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">
                 Step 01
               </span>
             </div>
@@ -274,7 +274,7 @@ export default function RegisterParcelPage() {
                   Consignee collecting at destination
                 </p>
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] bg-surface-low text-text-muted">
+              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">
                 Step 02
               </span>
             </div>
@@ -347,9 +347,9 @@ export default function RegisterParcelPage() {
               </p>
             </div>
             {(formData.origin.trim() || formData.destination.trim()) && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-surface-low border border-border text-xs font-semibold text-primary self-start sm:self-auto">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-semibold text-[#0F172A] self-start sm:self-auto">
                 <span>{formData.origin.trim() || 'Origin'}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-secondary" />
+                <ArrowRight className="w-3.5 h-3.5 text-indigo-600" />
                 <span>{formData.destination.trim() || 'Destination'}</span>
               </div>
             )}
@@ -395,7 +395,7 @@ export default function RegisterParcelPage() {
                 Destination Branch / City <span className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none" />
+                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-indigo-600 pointer-events-none" />
                 <input
                   id="destination"
                   name="destination"
@@ -441,10 +441,10 @@ export default function RegisterParcelPage() {
               value={formData.description}
               onChange={handleChange('description')}
               placeholder="e.g., Box of clothes and textbooks"
-              className={`w-full p-3 rounded-[4px] bg-surface text-sm text-text-main placeholder:text-text-muted/70 border transition-all focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary resize-none disabled:opacity-60 ${
+              className={`w-full p-3 rounded-lg bg-white text-sm text-slate-900 placeholder:text-slate-400 border transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 resize-none disabled:opacity-60 ${
                 fieldErrors.description
                   ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-                  : 'border-border'
+                  : 'border-slate-200'
               }`}
             />
             {fieldErrors.description && (
@@ -472,7 +472,7 @@ export default function RegisterParcelPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-[4px] bg-primary text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-500 transition-colors shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>

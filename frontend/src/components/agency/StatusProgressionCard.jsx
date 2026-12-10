@@ -31,7 +31,7 @@ const NEXT_TRANSITION = {
   REGISTERED: {
     nextStatus: 'IN_TRANSIT',
     buttonLabel: 'Mark as In Transit',
-    buttonClasses: 'bg-[#2563EB] hover:bg-blue-700 text-white',
+    buttonClasses: 'bg-indigo-600 hover:bg-indigo-500 text-white',
     helperText:
       'Confirm that this parcel has been dispatched from the origin agency.',
     notePlaceholder: 'e.g., Dispatched on morning departure from origin branch',
@@ -39,7 +39,7 @@ const NEXT_TRANSITION = {
   IN_TRANSIT: {
     nextStatus: 'ARRIVED',
     buttonLabel: 'Mark as Arrived',
-    buttonClasses: 'bg-[#0D9488] hover:bg-teal-700 text-white',
+    buttonClasses: 'bg-emerald-600 hover:bg-emerald-500 text-white',
     helperText:
       'Confirm that this parcel has reached the destination agency and is ready for pickup.',
     notePlaceholder: 'e.g., Received and logged at destination agency counter',
@@ -106,10 +106,10 @@ export default function StatusProgressionCard({
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                   isCurrent
-                    ? 'bg-secondary text-white ring-4 ring-secondary/15'
+                    ? 'bg-indigo-600 text-white ring-4 ring-indigo-500/20'
                     : isReached
-                    ? 'bg-primary text-white'
-                    : 'bg-surface-low border border-border text-text-muted'
+                    ? 'bg-[#0F172A] text-white'
+                    : 'bg-slate-100 border border-slate-200 text-slate-400'
                 }`}
               >
                 {isReached ? (
@@ -138,9 +138,9 @@ export default function StatusProgressionCard({
       {lastSuccessMessage && (
         <div
           role="status"
-          className="p-3 rounded-[4px] bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] text-xs font-medium flex items-center gap-2"
+          className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center gap-2"
         >
-          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-secondary" />
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-600" />
           <span>{lastSuccessMessage}</span>
         </div>
       )}
@@ -164,7 +164,7 @@ export default function StatusProgressionCard({
           {parcel?.updated_at && (
             <p className="text-[11px] text-text-muted pt-1 border-t border-border tabular-nums">
               Finalized on{' '}
-              <span className="font-semibold text-text-main">
+              <span className="font-mono font-semibold text-text-main">
                 {formatDateTime(parcel.updated_at)}
               </span>
             </p>
@@ -210,7 +210,7 @@ export default function StatusProgressionCard({
               onChange={(e) => setNote(e.target.value)}
               disabled={isUpdating}
               placeholder={nextStep.notePlaceholder}
-              className="w-full p-2.5 rounded-[4px] bg-surface text-xs sm:text-sm text-text-main placeholder:text-text-muted border border-border focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary transition-all resize-none disabled:opacity-60"
+              className="w-full p-2.5 rounded-lg bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 transition-all resize-none disabled:opacity-60"
             />
           </div>
 
@@ -218,7 +218,7 @@ export default function StatusProgressionCard({
           {updateError && (
             <div
               role="alert"
-              className="p-3 rounded-[4px] bg-red-50 border border-red-200 text-red-900 text-xs flex items-start gap-2"
+              className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-900 text-xs flex items-start gap-2"
             >
               <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
               <span>{updateError}</span>
@@ -229,7 +229,7 @@ export default function StatusProgressionCard({
           <button
             type="submit"
             disabled={isUpdating}
-            className={`w-full h-10 px-4 rounded-[4px] text-xs sm:text-sm font-semibold transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${nextStep.buttonClasses}`}
+            className={`w-full h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${nextStep.buttonClasses}`}
           >
             {isUpdating ? (
               <>

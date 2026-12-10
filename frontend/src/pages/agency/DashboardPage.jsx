@@ -96,7 +96,7 @@ export default function DashboardPage() {
       value: stats?.total ?? 0,
       subtitle: 'All logged consignments',
       icon: Package,
-      iconBg: 'bg-primary/10 text-primary',
+      iconBg: 'bg-indigo-50 text-indigo-600 border border-indigo-100',
       to: '/parcels',
     },
     {
@@ -105,7 +105,7 @@ export default function DashboardPage() {
       value: stats?.registered ?? 0,
       subtitle: 'Awaiting dispatch',
       icon: ClipboardList,
-      iconBg: 'bg-[#F1F5F9] text-[#475569]',
+      iconBg: 'bg-slate-100 text-slate-600 border border-slate-200',
       to: '/parcels?status=REGISTERED',
     },
     {
@@ -114,7 +114,7 @@ export default function DashboardPage() {
       value: stats?.in_transit ?? 0,
       subtitle: 'Moving between hubs',
       icon: Truck,
-      iconBg: 'bg-[#EFF6FF] text-[#2563EB]',
+      iconBg: 'bg-sky-50 text-sky-600 border border-sky-100',
       to: '/parcels?status=IN_TRANSIT',
     },
     {
@@ -123,7 +123,7 @@ export default function DashboardPage() {
       value: stats?.arrived ?? 0,
       subtitle: 'Ready for collection',
       icon: CheckCircle2,
-      iconBg: 'bg-[#F0FDFA] text-[#0D9488]',
+      iconBg: 'bg-emerald-50 text-emerald-600 border border-emerald-100',
       to: '/parcels?status=ARRIVED',
     },
     {
@@ -132,7 +132,7 @@ export default function DashboardPage() {
       value: stats?.collected ?? 0,
       subtitle: 'Completed handovers',
       icon: PackageCheck,
-      iconBg: 'bg-[#F8FAFC] text-[#334155] border border-border',
+      iconBg: 'bg-indigo-50/70 text-indigo-700 border border-indigo-100',
       to: '/parcels?status=COLLECTED',
     },
   ];
@@ -142,25 +142,25 @@ export default function DashboardPage() {
       status: 'REGISTERED',
       label: 'Registered',
       count: stats?.registered ?? 0,
-      barColor: 'bg-[#64748B]',
+      barColor: 'bg-slate-500',
     },
     {
       status: 'IN_TRANSIT',
       label: 'In Transit',
       count: stats?.in_transit ?? 0,
-      barColor: 'bg-[#2563EB]',
+      barColor: 'bg-sky-500',
     },
     {
       status: 'ARRIVED',
       label: 'Arrived',
       count: stats?.arrived ?? 0,
-      barColor: 'bg-[#0D9488]',
+      barColor: 'bg-emerald-500',
     },
     {
       status: 'COLLECTED',
       label: 'Collected',
       count: stats?.collected ?? 0,
-      barColor: 'bg-[#334155]',
+      barColor: 'bg-indigo-600',
     },
   ];
 
@@ -169,16 +169,16 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <section className="bg-surface p-5 sm:p-6 rounded-[8px] border border-border shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-secondary font-semibold text-xs tracking-wider uppercase">
-            <span className="w-2 h-2 rounded-full bg-secondary" />
+      <section className="bg-white p-5 sm:p-6 rounded-xl border border-slate-200 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 font-semibold text-[11px] tracking-wider uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
             Agency Operations Overview
           </div>
-          <h1 className="text-2xl font-bold text-primary tracking-tight">
+          <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
             Agency Dashboard
           </h1>
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-slate-500">
             Live parcel counts and recent consignments across agency branches.
           </p>
         </div>
@@ -188,7 +188,7 @@ export default function DashboardPage() {
             type="button"
             onClick={() => loadDashboard({ silent: true })}
             disabled={isLoading || isRefreshing}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[4px] bg-surface-low text-text-main border border-border text-xs font-semibold hover:bg-slate-200/70 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -196,15 +196,15 @@ export default function DashboardPage() {
 
           <Link
             to="/track"
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[4px] bg-surface text-text-main border border-border text-xs font-semibold hover:bg-surface-low transition-colors"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
           >
-            <Radar className="w-3.5 h-3.5 text-secondary" />
+            <Radar className="w-3.5 h-3.5 text-indigo-600" />
             <span>Public Tracking</span>
           </Link>
 
           <Link
             to="/parcels/new"
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[4px] bg-primary text-white text-xs font-semibold hover:bg-slate-800 transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
           >
             <PackagePlus className="w-4 h-4" />
             <span>Register New Parcel</span>
@@ -249,24 +249,24 @@ export default function DashboardPage() {
                 <Link
                   key={card.key}
                   to={card.to}
-                  className="bg-surface p-5 rounded-[8px] border border-border shadow-2xs hover:border-secondary/50 hover:shadow-xs transition-all flex flex-col justify-between group"
+                  className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs hover:border-indigo-300 hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                       {card.label}
                     </span>
                     <div
-                      className={`w-8 h-8 rounded-[4px] flex items-center justify-center flex-shrink-0 ${card.iconBg}`}
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${card.iconBg}`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
                   <div className="mt-4">
-                    <div className="text-3xl font-bold text-primary tracking-tight tabular-nums">
+                    <div className="font-display text-3xl font-bold text-[#0F172A] tracking-tight tabular-nums">
                       {error && !stats ? '—' : card.value}
                     </div>
-                    <p className="text-xs text-text-muted mt-1">{card.subtitle}</p>
+                    <p className="text-xs text-slate-500 mt-1">{card.subtitle}</p>
                   </div>
                 </Link>
               );
@@ -289,7 +289,7 @@ export default function DashboardPage() {
 
             <Link
               to="/parcels"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline self-start sm:self-auto"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-500 hover:underline self-start sm:self-auto"
             >
               <span>View all parcels</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -321,7 +321,7 @@ export default function DashboardPage() {
               <div className="pt-1">
                 <Link
                   to="/parcels/new"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-primary text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
                 >
                   <PackagePlus className="w-4 h-4" />
                   <span>Register New Parcel</span>
@@ -376,7 +376,7 @@ export default function DashboardPage() {
                               aria-label={`Copy tracking ID ${parcel.tracking_id}`}
                             >
                               {copiedId === parcel.tracking_id ? (
-                                <Check className="w-3.5 h-3.5 text-secondary" />
+                                <Check className="w-3.5 h-3.5 text-indigo-600" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -387,7 +387,7 @@ export default function DashboardPage() {
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5 font-medium text-text-main">
                             <span>{parcel.origin}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-secondary flex-shrink-0" />
+                            <ArrowRight className="w-3.5 h-3.5 text-indigo-500 flex-shrink-0" />
                             <span className="font-semibold text-primary">{parcel.destination}</span>
                           </div>
                         </td>
@@ -408,7 +408,7 @@ export default function DashboardPage() {
                           <StatusBadge status={parcel.status} />
                         </td>
 
-                        <td className="py-3.5 px-4 whitespace-nowrap text-text-muted tabular-nums">
+                        <td className="py-3.5 px-4 whitespace-nowrap font-mono text-[11px] text-text-muted tabular-nums">
                           {formatDateTime(parcel.created_at)}
                         </td>
 
@@ -446,7 +446,7 @@ export default function DashboardPage() {
 
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
                       <span>{parcel.origin}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-secondary flex-shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-indigo-500 flex-shrink-0" />
                       <span>{parcel.destination}</span>
                     </div>
 
@@ -455,11 +455,11 @@ export default function DashboardPage() {
                     </p>
 
                     <div className="flex items-center justify-between pt-1 text-[11px] text-text-muted">
-                      <span className="tabular-nums">{formatDateTime(parcel.created_at)}</span>
+                      <span className="font-mono tabular-nums">{formatDateTime(parcel.created_at)}</span>
                       <Link
                         to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="font-semibold text-secondary hover:underline"
+                        className="font-semibold text-indigo-600 hover:underline"
                       >
                         View Details &rarr;
                       </Link>
@@ -476,7 +476,7 @@ export default function DashboardPage() {
                 </span>
                 <Link
                   to="/parcels"
-                  className="font-semibold text-secondary hover:underline"
+                  className="font-semibold text-indigo-600 hover:underline"
                 >
                   Open full manifest
                 </Link>
@@ -499,56 +499,56 @@ export default function DashboardPage() {
             <div className="space-y-2.5">
               <Link
                 to="/parcels/new"
-                className="w-full p-3 rounded-[4px] bg-surface-low hover:bg-slate-200/70 border border-border/80 transition-colors flex items-center gap-3 group"
+                className="w-full p-3 rounded-lg bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-200 transition-colors flex items-center gap-3 group"
               >
-                <div className="w-9 h-9 rounded-[4px] bg-primary text-white flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
                   <PackagePlus className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-primary group-hover:text-secondary transition-colors">
+                  <div className="text-xs font-bold text-[#0F172A] group-hover:text-indigo-600 transition-colors">
                     Register a Parcel
                   </div>
-                  <div className="text-[11px] text-text-muted truncate">
+                  <div className="text-[11px] text-slate-500 truncate">
                     Log sender, recipient, route, and package description
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
               </Link>
 
               <Link
                 to="/parcels"
-                className="w-full p-3 rounded-[4px] bg-surface-low hover:bg-slate-200/70 border border-border/80 transition-colors flex items-center gap-3 group"
+                className="w-full p-3 rounded-lg bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-200 transition-colors flex items-center gap-3 group"
               >
-                <div className="w-9 h-9 rounded-[4px] bg-surface border border-border text-primary flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 text-[#0F172A] flex items-center justify-center flex-shrink-0">
                   <Package className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-primary group-hover:text-secondary transition-colors">
+                  <div className="text-xs font-bold text-[#0F172A] group-hover:text-indigo-600 transition-colors">
                     Manage All Parcels
                   </div>
-                  <div className="text-[11px] text-text-muted truncate">
+                  <div className="text-[11px] text-slate-500 truncate">
                     Search consignments and filter by lifecycle status
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
               </Link>
 
               <Link
                 to="/track"
-                className="w-full p-3 rounded-[4px] bg-surface-low hover:bg-slate-200/70 border border-border/80 transition-colors flex items-center gap-3 group"
+                className="w-full p-3 rounded-lg bg-slate-50 hover:bg-sky-50/70 border border-slate-200 hover:border-sky-200 transition-colors flex items-center gap-3 group"
               >
-                <div className="w-9 h-9 rounded-[4px] bg-[#F0FDFA] border border-[#99F6E4] text-secondary flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center flex-shrink-0">
                   <Radar className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-primary group-hover:text-secondary transition-colors">
+                  <div className="text-xs font-bold text-[#0F172A] group-hover:text-indigo-600 transition-colors">
                     Public Tracking Portal
                   </div>
-                  <div className="text-[11px] text-text-muted truncate">
+                  <div className="text-[11px] text-slate-500 truncate">
                     Inspect customer-facing tracking by tracking ID
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all flex-shrink-0" />
               </Link>
             </div>
           </div>

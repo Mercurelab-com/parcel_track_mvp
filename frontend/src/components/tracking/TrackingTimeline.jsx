@@ -69,10 +69,10 @@ export default function TrackingTimeline({ history = [], currentStatus }) {
               <div
                 className={`absolute -left-7 sm:-left-9 top-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-xs ${
                   isCurrent && isCompleted
-                    ? 'bg-secondary text-white ring-4 ring-secondary/20'
+                    ? 'bg-indigo-600 text-white ring-4 ring-indigo-500/20'
                     : isCompleted
-                    ? 'bg-primary text-white'
-                    : 'bg-surface border-2 border-border text-text-muted'
+                    ? 'bg-[#0F172A] text-white'
+                    : 'bg-white border-2 border-slate-200 text-slate-400'
                 }`}
               >
                 {isCompleted ? (
@@ -94,14 +94,14 @@ export default function TrackingTimeline({ history = [], currentStatus }) {
                       {step.title}
                     </span>
                     {isCurrent && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary/15 text-secondary uppercase tracking-wider">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 uppercase tracking-wider">
                         Current
                       </span>
                     )}
                   </div>
 
                   {historyEntry?.timestamp && (
-                    <span className="text-xs text-text-muted font-mono">
+                    <span className="text-xs text-slate-500 font-mono tabular-nums">
                       {formatDateTime(historyEntry.timestamp)}
                     </span>
                   )}

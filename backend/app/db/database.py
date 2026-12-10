@@ -3,21 +3,27 @@ from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
 
+# Normalize postgres:// URLs (e.g. Render/Railway) to postgresql:// for SQLAlchemy 2.0
+database_url = settings.DATABASE_URL
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql://", 1)
+
 # Determine connection arguments based on database dialect
 connect_args = {}
-if settings.DATABASE_URL.startswith("sqlite"):
+if database_url.startswith("sqlite"):
     # SQLite requires check_same_thread=False for multi-threaded access in FastAPI
     connect_args["check_same_thread"] = False
 
 # Create the SQLAlchemy database engine
 engine = create_engine(
-    settings.DATABASE_URL,
+    database_url,
     connect_args=connect_args,
+    pool_pre_ping=True,
     echo=False,
 )
 
 # Enable foreign key constraint enforcement on SQLite connections
-if settings.DATABASE_URL.startswith("sqlite"):
+if database_url.startswith("sqlite"):
     @event.listens_for(engine, "connect")
     def set_sqlite_pragma(dbapi_connection, connection_record):
         cursor = dbapi_connection.cursor()

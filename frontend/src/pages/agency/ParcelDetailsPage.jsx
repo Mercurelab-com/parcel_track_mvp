@@ -153,7 +153,7 @@ export default function ParcelDetailsPage() {
           <div className="flex items-center gap-2 text-xs text-text-muted flex-wrap">
             <Link
               to="/parcels"
-              className="inline-flex items-center gap-1 font-semibold text-secondary hover:underline"
+              className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-500 hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Parcels</span>
@@ -172,9 +172,9 @@ export default function ParcelDetailsPage() {
           {parcel?.tracking_id && (
             <Link
               to={`/track?id=${encodeURIComponent(parcel.tracking_id)}`}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[4px] bg-surface text-text-main border border-border text-xs font-semibold hover:bg-surface-low transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-secondary" />
+              <ExternalLink className="w-3.5 h-3.5 text-indigo-600" />
               <span>Public Tracking View</span>
             </Link>
           )}
@@ -227,7 +227,7 @@ export default function ParcelDetailsPage() {
           <div className="flex items-center justify-center gap-2.5 pt-1">
             <Link
               to="/parcels"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[4px] bg-primary text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Parcels</span>
@@ -250,7 +250,7 @@ export default function ParcelDetailsPage() {
           />
           <Link
             to="/parcels"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Parcels List</span>
@@ -286,8 +286,8 @@ export default function ParcelDetailsPage() {
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-secondary" />
-                      <span className="text-secondary">Copied</span>
+                      <Check className="w-3.5 h-3.5 text-indigo-600" />
+                      <span className="text-indigo-600">Copied</span>
                     </>
                   ) : (
                     <>
@@ -306,9 +306,9 @@ export default function ParcelDetailsPage() {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted block">
                   Transit Route
                 </span>
-                <div className="flex items-center gap-2.5 text-xl sm:text-2xl font-bold text-primary flex-wrap">
+                <div className="flex items-center gap-2.5 text-xl sm:text-2xl font-display font-bold text-[#0F172A] flex-wrap">
                   <span>{parcel.origin}</span>
-                  <ArrowRight className="w-5 h-5 text-secondary flex-shrink-0" />
+                  <ArrowRight className="w-5 h-5 text-indigo-600 flex-shrink-0" />
                   <span>{parcel.destination}</span>
                 </div>
                 <div className="flex items-start gap-2 text-xs sm:text-sm text-text-muted pt-1">
@@ -326,7 +326,7 @@ export default function ParcelDetailsPage() {
                     <Clock className="w-3.5 h-3.5" />
                     Registered
                   </span>
-                  <span className="font-semibold text-text-main tabular-nums">
+                  <span className="font-mono font-semibold text-text-main tabular-nums">
                     {formatDateTime(parcel.created_at)}
                   </span>
                 </div>
@@ -335,7 +335,7 @@ export default function ParcelDetailsPage() {
                     <Clock className="w-3.5 h-3.5" />
                     Last Updated
                   </span>
-                  <span className="font-semibold text-text-main tabular-nums">
+                  <span className="font-mono font-semibold text-text-main tabular-nums">
                     {formatDateTime(parcel.updated_at)}
                   </span>
                 </div>
@@ -351,7 +351,7 @@ export default function ParcelDetailsPage() {
                 <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-surface rounded-[8px] border border-border shadow-2xs p-4 sm:p-5 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted pb-2 border-b border-border/70">
-                      <User className="w-4 h-4 text-secondary" />
+                      <User className="w-4 h-4 text-indigo-600" />
                       <span>Sender</span>
                     </div>
                     <div className="space-y-1.5 text-xs">
@@ -368,7 +368,7 @@ export default function ParcelDetailsPage() {
 
                   <div className="bg-surface rounded-[8px] border border-border shadow-2xs p-4 sm:p-5 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted pb-2 border-b border-border/70">
-                      <User className="w-4 h-4 text-secondary" />
+                      <User className="w-4 h-4 text-indigo-600" />
                       <span>Recipient</span>
                     </div>
                     <div className="space-y-1.5 text-xs">

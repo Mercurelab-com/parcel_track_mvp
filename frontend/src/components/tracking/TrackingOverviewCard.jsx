@@ -38,7 +38,7 @@ export default function TrackingOverviewCard({ parcel }) {
             aria-label="Copy tracking code"
           >
             {copied ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-secondary">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600">
                 <Check className="w-3.5 h-3.5" />
                 <span>Copied</span>
               </span>
@@ -60,9 +60,9 @@ export default function TrackingOverviewCard({ parcel }) {
           <div className="text-xs uppercase tracking-wider text-text-muted font-bold">
             Transit Corridor
           </div>
-          <div className="flex items-center gap-3 text-lg sm:text-xl font-bold text-primary">
+          <div className="flex items-center gap-3 font-display text-lg sm:text-xl font-bold text-[#0F172A]">
             <span>{parcel.origin}</span>
-            <ArrowRight className="w-5 h-5 text-secondary flex-shrink-0" />
+            <ArrowRight className="w-5 h-5 text-indigo-600 flex-shrink-0" />
             <span>{parcel.destination}</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-text-muted pt-1">
@@ -72,14 +72,14 @@ export default function TrackingOverviewCard({ parcel }) {
         </div>
 
         {/* Timestamps */}
-        <div className="bg-surface-low p-4 rounded-lg border border-border/60 space-y-2 text-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-text-muted">Registered:</span>
-            <span className="font-medium text-text-main">{formatDateTime(parcel.created_at)}</span>
+        <div className="bg-slate-50 p-4 rounded-lg border border-slate-200/80 space-y-2 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-slate-500">Registered:</span>
+            <span className="font-mono font-medium text-slate-900 tabular-nums">{formatDateTime(parcel.created_at)}</span>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-text-muted">Last Updated:</span>
-            <span className="font-medium text-text-main">{formatDateTime(parcel.updated_at)}</span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-slate-500">Last Updated:</span>
+            <span className="font-mono font-medium text-slate-900 tabular-nums">{formatDateTime(parcel.updated_at)}</span>
           </div>
         </div>
       </div>

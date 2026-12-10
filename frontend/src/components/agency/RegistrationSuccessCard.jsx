@@ -30,15 +30,15 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
       className="bg-surface rounded-[8px] border border-border shadow-xs overflow-hidden max-w-3xl mx-auto"
     >
       {/* Top Success Header */}
-      <div className="p-5 sm:p-6 bg-[#F0FDFA] border-b border-[#99F6E4] flex items-start gap-3">
-        <div className="w-10 h-10 rounded-[8px] bg-[#0D9488] text-white flex items-center justify-center flex-shrink-0 shadow-2xs">
+      <div className="p-5 sm:p-6 bg-emerald-50 border-b border-emerald-200 flex items-start gap-3">
+        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-2xs">
           <CheckCircle2 className="w-5 h-5" />
         </div>
         <div className="space-y-0.5">
-          <h2 className="text-lg font-bold text-[#0F766E]">
+          <h2 className="text-lg font-bold text-emerald-900">
             Parcel Registered Successfully
           </h2>
-          <p className="text-xs sm:text-sm text-[#0F766E]/90">
+          <p className="text-xs sm:text-sm text-emerald-800/90">
             The consignment has been recorded and assigned a unique tracking code.
           </p>
         </div>
@@ -65,8 +65,8 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-secondary" />
-                  <span className="text-secondary">Copied</span>
+                  <Check className="w-3.5 h-3.5 text-indigo-600" />
+                  <span className="text-indigo-600">Copied</span>
                 </>
               ) : (
                 <>
@@ -84,9 +84,9 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
             <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted block">
               Route
             </span>
-            <div className="flex items-center gap-1.5 text-sm font-bold text-primary">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-[#0F172A]">
               <span>{parcel.origin}</span>
-              <ArrowRight className="w-4 h-4 text-secondary flex-shrink-0" />
+              <ArrowRight className="w-4 h-4 text-indigo-600 flex-shrink-0" />
               <span>{parcel.destination}</span>
             </div>
             <p className="text-text-muted pt-1">
@@ -114,7 +114,7 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
               </span>
             </div>
             <div className="pt-1 border-t border-border/70 text-[11px] text-text-muted tabular-nums">
-              Registered: <span className="text-text-main font-medium">{formatDateTime(parcel.created_at)}</span>
+              Registered: <span className="font-mono text-text-main font-medium">{formatDateTime(parcel.created_at)}</span>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
 
             <Link
               to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-[4px] bg-primary text-white text-xs font-semibold hover:bg-slate-800 transition-colors shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
             >
               <span>Open Parcel Details</span>
               <ArrowRight className="w-4 h-4" />

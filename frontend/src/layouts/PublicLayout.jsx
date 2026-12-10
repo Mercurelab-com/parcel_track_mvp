@@ -1,47 +1,33 @@
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
-import { Truck, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import BrandLogo from '../components/common/BrandLogo';
 
 export default function PublicLayout() {
   return (
-    <div className="min-h-screen bg-canvas text-text-main flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
       {/* Standalone Public Navigation Header */}
-      <header className="h-16 border-b border-border bg-surface px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
+      <header className="h-16 border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
         <div className="flex items-center gap-3">
-          <Link to="/track" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded bg-primary text-white flex items-center justify-center shadow-xs">
-              <Truck className="w-5 h-5 text-secondary" />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold text-base text-primary tracking-tight">
-                  ParcelTrack
-                </span>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-secondary/15 text-secondary uppercase">
-                  CMR
-                </span>
-              </div>
-              <span className="text-[10px] text-text-muted hidden sm:inline -mt-0.5">
-                Inter-City Logistics Portal
-              </span>
-            </div>
+          <Link to="/track" className="group">
+            <BrandLogo theme="light" />
           </Link>
         </div>
 
         {/* Public Navigation Links */}
         <div className="flex items-center gap-3 sm:gap-6">
-          <nav className="hidden sm:flex items-center gap-4 text-xs font-semibold text-text-muted">
-            <Link to="/track" className="text-secondary hover:underline">
+          <nav className="hidden sm:flex items-center gap-4 text-xs font-semibold text-slate-500">
+            <Link to="/track" className="text-indigo-600 hover:text-indigo-500 transition-colors">
               Track Parcel
             </Link>
           </nav>
 
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-low hover:bg-border text-xs font-semibold text-text-main transition-colors border border-border/60"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-semibold text-slate-800 hover:text-indigo-700 transition-colors border border-slate-200 hover:border-indigo-200"
           >
             <span>Agency Portal</span>
-            <ArrowRight className="w-3.5 h-3.5 text-text-muted" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
           </Link>
         </div>
       </header>
@@ -52,8 +38,8 @@ export default function PublicLayout() {
       </main>
 
       {/* Public Footer */}
-      <footer className="border-t border-border py-4 px-6 text-center text-xs text-text-muted bg-surface">
-        &copy; 2026 ParcelTrack Cameroon Logistics S.A. &bull; Inter-City Transport Corridor Tracking across Douala, Yaoundé, Bafoussam & Bamenda.
+      <footer className="border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 bg-white">
+        ParcelTrack &bull; Powered by Nexora Solutions
       </footer>
     </div>
   );

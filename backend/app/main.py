@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health, parcels
+from app.api.routes import health, parcels, pilot_requests
 from app.core.config import settings
 from app.db.base import Base
 from app.db.database import engine
@@ -11,10 +11,10 @@ import app.models  # Ensures all models are registered with Base.metadata before
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: create SQLite database tables automatically if they do not exist
+    # Startup: create database tables automatically if they do not exist
     Base.metadata.create_all(bind=engine)
     yield
-    # Shutdown logic (none required for SQLite)
+    # Shutdown logic
 
 
 # Initialize FastAPI application with lifespan event handler
@@ -28,15 +28,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Configure CORS for local Vite development frontend
+# Configure CORS for local Vite dev and configured production frontends (e.g. Vercel)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
 # Register route controllers
 app.include_router(health.router)
 app.include_router(parcels.router, prefix=settings.API_PREFIX)
+app.include_router(pilot_requests.router, prefix="/api/v1/public")
