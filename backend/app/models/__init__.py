@@ -1,5 +1,13 @@
+from app.models.agency_settings import AgencySettings
 from app.models.parcel import Parcel
 from app.models.parcel_status_history import ParcelStatusHistory
 from app.models.pilot_request import PilotRequest
+from app.models.support_ticket import SupportTicket
 
-__all__ = ["Parcel", "ParcelStatusHistory", "PilotRequest"]
+__all__ = [
+    "AgencySettings",
+    "Parcel",
+    "ParcelStatusHistory",
+    "PilotRequest",
+    "SupportTicket",
+]
