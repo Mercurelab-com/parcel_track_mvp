@@ -21,6 +21,12 @@ export default function Topbar({ onToggleSidebar }) {
         subtitle: t('topbar.parcelsSubtitle'),
       };
     }
+    if (path === '/manifests') {
+      return {
+        title: t('topbar.manifestsTitle'),
+        subtitle: t('topbar.manifestsSubtitle'),
+      };
+    }
     if (path === '/parcels/new') {
       return {
         title: t('topbar.registerTitle'),

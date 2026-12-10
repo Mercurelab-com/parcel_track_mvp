@@ -119,6 +119,7 @@ class ParcelResponse(BaseModel):
     destination: str
     description: str
     status: str
+    manifest_id: Optional[int] = None
     created_at: datetime
     updated_at: datetime
     status_history: list[StatusHistoryResponse] = []

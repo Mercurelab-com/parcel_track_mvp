@@ -7,12 +7,14 @@ import {
   Eye,
   Package,
   PackagePlus,
+  QrCode,
   RefreshCw,
   Search,
   X,
 } from 'lucide-react';
 import StatusBadge from '../../components/common/StatusBadge';
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
+import WaybillModal from '../../components/waybill/WaybillModal';
 import { listParcels } from '../../services/parcelService';
 import { formatDateTime } from '../../utils/date';
 import { useAgencySettings } from '../../context/AgencySettingsContext';
@@ -58,6 +60,7 @@ export default function ParcelsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [copiedId, setCopiedId] = useState(null);
+  const [waybillParcel, setWaybillParcel] = useState(null);
 
   // Keep statusFilter synchronized if user navigates with a ?status= query param
   useEffect(() => {
@@ -490,14 +493,30 @@ export default function ParcelsPage() {
 
                       {/* Action */}
                       <td className="py-3.5 px-4 whitespace-nowrap text-right">
-                        <Link
-                          to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-surface-low border border-border text-primary font-semibold hover:bg-slate-200/70 transition-colors"
-                        >
-                          <Eye className="w-3.5 h-3.5 text-text-muted" />
-                          <span>View Details</span>
-                        </Link>
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setWaybillParcel(parcel);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold hover:bg-indigo-100 transition-colors cursor-pointer"
+                            title="Print or share QR waybill"
+                            aria-label={`Open waybill for ${parcel.tracking_id}`}
+                          >
+                            <QrCode className="w-3.5 h-3.5" />
+                            <span>Waybill</span>
+                          </button>
+
+                          <Link
+                            to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[#0F172A] font-semibold hover:bg-slate-100 transition-colors"
+                          >
+                            <Eye className="w-3.5 h-3.5 text-slate-500" />
+                            <span>View Details</span>
+                          </Link>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -572,13 +591,27 @@ export default function ParcelsPage() {
                       <span>Created: {formatDateTime(parcel.created_at)}</span>
                       <span>Updated: {formatDateTime(parcel.updated_at)}</span>
                     </div>
-                    <Link
-                      to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[4px] bg-surface-low border border-border text-primary font-semibold flex-shrink-0"
-                    >
-                      <span>View Details</span>
-                    </Link>
+                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setWaybillParcel(parcel);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 font-semibold cursor-pointer"
+                        aria-label={`Open waybill for ${parcel.tracking_id}`}
+                      >
+                        <QrCode className="w-3.5 h-3.5" />
+                        <span>Waybill</span>
+                      </button>
+                      <Link
+                        to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[#0F172A] font-semibold"
+                      >
+                        <span>View Details</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -586,6 +619,13 @@ export default function ParcelsPage() {
           </>
         )}
       </section>
+
+      {/* Printable QR Waybill Modal */}
+      <WaybillModal
+        parcel={waybillParcel}
+        isOpen={Boolean(waybillParcel)}
+        onClose={() => setWaybillParcel(null)}
+      />
     </div>
   );
 }

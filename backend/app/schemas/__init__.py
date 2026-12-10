@@ -19,6 +19,12 @@ from app.schemas.support_ticket import (
     SupportTicketCreate,
     SupportTicketOut,
 )
+from app.schemas.trip_manifest import (
+    ManifestParcelOut,
+    ManifestStatus,
+    TripManifestCreate,
+    TripManifestOut,
+)
 
 __all__ = [
     "AgencySettingsOut",
@@ -34,4 +40,8 @@ __all__ = [
     "PilotRequestOut",
     "SupportTicketCreate",
     "SupportTicketOut",
+    "ManifestStatus",
+    "ManifestParcelOut",
+    "TripManifestCreate",
+    "TripManifestOut",
 ]

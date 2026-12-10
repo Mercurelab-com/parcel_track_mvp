@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, CheckCircle2, Copy, PackagePlus } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Copy, PackagePlus, Printer } from 'lucide-react';
 import StatusBadge from '../common/StatusBadge';
 import { formatDateTime } from '../../utils/date';
 
@@ -8,7 +8,11 @@ import { formatDateTime } from '../../utils/date';
  * Confirmation panel displayed after POST /api/parcels succeeds.
  * Strictly reflects real returned ParcelResponse fields with no SMS/WhatsApp claims.
  */
-export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
+export default function RegistrationSuccessCard({
+  parcel,
+  onRegisterAnother,
+  onOpenWaybill,
+}) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -129,10 +133,21 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
           </Link>
 
           <div className="flex items-center gap-2.5 flex-wrap">
+            {onOpenWaybill && (
+              <button
+                type="button"
+                onClick={onOpenWaybill}
+                className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shadow-sm cursor-pointer"
+              >
+                <Printer className="w-4 h-4" />
+                <span>Print / Share Waybill</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onRegisterAnother}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-[4px] bg-surface-low text-primary border border-border text-xs font-semibold hover:bg-slate-200/70 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-semibold hover:bg-slate-200/70 transition-colors cursor-pointer"
             >
               <PackagePlus className="w-4 h-4" />
               <span>Register Another Parcel</span>
@@ -140,7 +155,7 @@ export default function RegistrationSuccessCard({ parcel, onRegisterAnother }) {
 
             <Link
               to={`/parcels/${encodeURIComponent(parcel.tracking_id)}`}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg bg-[#0F172A] text-white text-xs font-semibold hover:bg-slate-800 transition-colors shadow-xs"
             >
               <span>Open Parcel Details</span>
               <ArrowRight className="w-4 h-4" />

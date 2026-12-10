@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
+  Bus,
   LayoutDashboard,
   Package,
   PackagePlus,
@@ -92,6 +93,11 @@ export default function Sidebar({ isOpen, onClose }) {
             <NavLink to="/parcels" end className={navLinkClass} onClick={onClose}>
               <Package className="w-4 h-4 flex-shrink-0" />
               <span>{t('nav.parcels')}</span>
+            </NavLink>
+
+            <NavLink to="/manifests" className={navLinkClass} onClick={onClose}>
+              <Bus className="w-4 h-4 flex-shrink-0" />
+              <span>{t('nav.manifests')}</span>
             </NavLink>
 
             <NavLink to="/parcels/new" className={navLinkClass} onClick={onClose}>

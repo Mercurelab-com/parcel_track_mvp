@@ -64,3 +64,51 @@
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
+
+/* Printable Waybill & Thermal POS Receipt Rules */
+@media print {
+  @page {
+    margin: 6mm;
+  }
+
+  body.waybill-print-active {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000000 !important;
+  }
+
+  body.waybill-print-active > *:not(.waybill-print-portal) {
+    display: none !important;
+  }
+
+  .waybill-print-portal {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .waybill-no-print {
+    display: none !important;
+  }
+
+  #waybill-printable-receipt {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

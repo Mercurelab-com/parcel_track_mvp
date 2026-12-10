@@ -5,6 +5,7 @@ import AgencyLayout from './layouts/AgencyLayout.jsx';
 import PublicLayout from './layouts/PublicLayout.jsx';
 import DashboardPage from './pages/agency/DashboardPage.jsx';
 import ParcelsPage from './pages/agency/ParcelsPage.jsx';
+import ManifestsPage from './pages/agency/ManifestsPage.jsx';
 import RegisterParcelPage from './pages/agency/RegisterParcelPage.jsx';
 import ParcelDetailsPage from './pages/agency/ParcelDetailsPage.jsx';
 import SettingsPage from './pages/agency/SettingsPage.jsx';
@@ -20,6 +21,7 @@ export default function App() {
           <Route element={<AgencyLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/parcels" element={<ParcelsPage />} />
+            <Route path="/manifests" element={<ManifestsPage />} />
             <Route path="/parcels/new" element={<RegisterParcelPage />} />
             <Route path="/parcels/:trackingId" element={<ParcelDetailsPage />} />
             <Route path="/settings" element={<SettingsPage />} />

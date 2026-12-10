@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import Column, DateTime, Integer, String
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -23,6 +23,12 @@ class Parcel(Base):
     destination = Column(String(50), nullable=False)
     description = Column(String(255), nullable=False)
     status = Column(String(20), default="REGISTERED", index=True, nullable=False)
+    manifest_id = Column(
+        Integer,
+        ForeignKey("trip_manifests.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     created_at = Column(DateTime, default=utc_now, nullable=False)
     updated_at = Column(
         DateTime,
@@ -30,6 +36,9 @@ class Parcel(Base):
         onupdate=utc_now,
         nullable=False,
     )
+
+    # Optional parent bus/trip manifest
+    manifest = relationship("TripManifest", back_populates="parcels")
 
     # One-to-many relationship: One parcel has many status history records
     status_history = relationship(

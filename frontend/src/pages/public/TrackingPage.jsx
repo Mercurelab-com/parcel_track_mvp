@@ -9,7 +9,12 @@ import { fetchParcelTracking } from '../../services/parcelService';
 
 export default function TrackingPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const queryParamId = (searchParams.get('id') || searchParams.get('trackingId') || '').trim();
+  const queryParamId = (
+    searchParams.get('code') ||
+    searchParams.get('id') ||
+    searchParams.get('trackingId') ||
+    ''
+  ).trim();
 
   const [trackingId, setTrackingId] = useState(queryParamId);
   const [parcel, setParcel] = useState(null);
@@ -65,10 +70,10 @@ export default function TrackingPage() {
     e.preventDefault();
     const cleanId = trackingId.trim().toUpperCase();
     if (cleanId) {
-      if (cleanId === queryParamId) {
+      if (cleanId === queryParamId.toUpperCase()) {
         performLookup(cleanId);
       } else {
-        setSearchParams({ id: cleanId });
+        setSearchParams({ code: cleanId });
       }
     } else {
       performLookup('');

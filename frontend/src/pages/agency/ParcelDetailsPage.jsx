@@ -10,6 +10,7 @@ import {
   HelpCircle,
   Package,
   Phone,
+  Printer,
   RefreshCw,
   User,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import TrackingTimeline from '../../components/tracking/TrackingTimeline';
 import StatusProgressionCard from '../../components/agency/StatusProgressionCard';
+import WaybillModal from '../../components/waybill/WaybillModal';
 import {
   getAgencyParcelDetail,
   updateParcelStatus,
@@ -57,6 +59,7 @@ export default function ParcelDetailsPage() {
   const [updateError, setUpdateError] = useState(null);
   const [lastSuccessMessage, setLastSuccessMessage] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [isWaybillOpen, setIsWaybillOpen] = useState(false);
 
   const loadParcel = useCallback(
     async ({ silent = false } = {}) => {
@@ -170,13 +173,24 @@ export default function ParcelDetailsPage() {
 
         <div className="flex items-center gap-2 flex-wrap">
           {parcel?.tracking_id && (
-            <Link
-              to={`/track?id=${encodeURIComponent(parcel.tracking_id)}`}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Public Tracking View</span>
-            </Link>
+            <>
+              <button
+                type="button"
+                onClick={() => setIsWaybillOpen(true)}
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shadow-sm cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print / Share Waybill</span>
+              </button>
+
+              <Link
+                to={`/track?code=${encodeURIComponent(parcel.tracking_id)}`}
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Public Tracking View</span>
+              </Link>
+            </>
           )}
           <button
             type="button"
@@ -405,6 +419,12 @@ export default function ParcelDetailsPage() {
           </div>
         </>
       ) : null}
+
+      <WaybillModal
+        parcel={parcel}
+        isOpen={isWaybillOpen}
+        onClose={() => setIsWaybillOpen(false)}
+      />
     </div>
   );
 }

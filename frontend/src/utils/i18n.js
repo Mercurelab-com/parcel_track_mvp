@@ -4,6 +4,7 @@ const TRANSLATIONS = {
     'nav.operations': 'Operations',
     'nav.dashboard': 'Dashboard',
     'nav.parcels': 'Parcels',
+    'nav.manifests': 'Trip Manifests',
     'nav.registerParcel': 'Register Parcel',
     'nav.trackParcel': 'Track Parcel',
     'nav.settings': 'Settings',
@@ -14,6 +15,9 @@ const TRANSLATIONS = {
     'topbar.dashboardSubtitle': 'Monitor and manage your parcel operations.',
     'topbar.parcelsTitle': 'Parcels Management',
     'topbar.parcelsSubtitle': 'Consignment manifest across all inter-city hubs.',
+    'topbar.manifestsTitle': 'Trip Manifests',
+    'topbar.manifestsSubtitle':
+      'Batch load parcels onto coaches, dispatch buses, and confirm arrival.',
     'topbar.registerTitle': 'Register Parcel',
     'topbar.registerSubtitle': 'Consignment intake and waybill issuance desk.',
     'topbar.detailsTitle': 'Parcel Details',
@@ -141,12 +145,27 @@ const TRANSLATIONS = {
     'support.ticketFormTitle': 'Submit Support Ticket',
     'support.ticketSubmit': 'Submit Support Ticket',
     'support.ticketSubmitting': 'Submitting Ticket...',
+
+    // Trip Manifests Page
+    'manifests.eyebrow': 'Fleet Dispatch & Batch Operations',
+    'manifests.title': 'Trip Manifests',
+    'manifests.subtitle':
+      'Group registered parcels onto departing coaches, dispatch in one click, and print driver sheets.',
+    'manifests.createNew': 'New Trip Manifest',
+    'manifests.filterAll': 'All Manifests',
+    'manifests.filterLoading': 'Loading',
+    'manifests.filterInTransit': 'In Transit',
+    'manifests.filterArrived': 'Arrived',
+    'manifests.dispatchBtn': 'Dispatch Bus (Mark All In Transit)',
+    'manifests.arriveBtn': 'Confirm Bus Arrival (Mark All Arrived)',
+    'manifests.printDriverSheet': 'Print Driver Manifest',
   },
   fr: {
     // Navigation & Shell
     'nav.operations': 'Opérations',
     'nav.dashboard': 'Tableau de bord',
     'nav.parcels': 'Colis',
+    'nav.manifests': 'Manifestes de bus',
     'nav.registerParcel': 'Enregistrer un colis',
     'nav.trackParcel': 'Suivre un colis',
     'nav.settings': 'Paramètres',
@@ -157,6 +176,9 @@ const TRANSLATIONS = {
     'topbar.dashboardSubtitle': 'Supervisez et gérez vos opérations colis.',
     'topbar.parcelsTitle': 'Gestion des colis',
     'topbar.parcelsSubtitle': 'Manifeste des expéditions sur tous les axes interurbains.',
+    'topbar.manifestsTitle': 'Manifestes de bus',
+    'topbar.manifestsSubtitle':
+      "Groupez les colis par départ, expédiez les bus et confirmez l'arrivée.",
     'topbar.registerTitle': 'Enregistrer un colis',
     'topbar.registerSubtitle': 'Guichet de dépôt et émission du bordereau de suivi.',
     'topbar.detailsTitle': 'Détails du colis',
@@ -291,6 +313,20 @@ const TRANSLATIONS = {
     'support.ticketFormTitle': 'Soumettre un ticket de support',
     'support.ticketSubmit': 'Envoyer le ticket',
     'support.ticketSubmitting': 'Envoi en cours...',
+
+    // Trip Manifests Page
+    'manifests.eyebrow': 'Expédition par bus & Lots',
+    'manifests.title': 'Manifestes de bus',
+    'manifests.subtitle':
+      'Chargez les colis enregistrés par départ, expédiez en un clic et imprimez la feuille chauffeur.',
+    'manifests.createNew': 'Nouveau manifeste',
+    'manifests.filterAll': 'Tous',
+    'manifests.filterLoading': 'En chargement',
+    'manifests.filterInTransit': 'En transit',
+    'manifests.filterArrived': 'Arrivés',
+    'manifests.dispatchBtn': 'Expédier le bus (Tout en transit)',
+    'manifests.arriveBtn': "Confirmer l'arrivée (Tout arrivé)",
+    'manifests.printDriverSheet': 'Imprimer feuille chauffeur',
   },
 };
 

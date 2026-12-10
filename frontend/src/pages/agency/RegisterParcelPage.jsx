@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import RegistrationSuccessCard from '../../components/agency/RegistrationSuccessCard';
+import WaybillModal from '../../components/waybill/WaybillModal';
 import { createParcel } from '../../services/parcelService';
 import { useAgencySettings } from '../../context/AgencySettingsContext';
 
@@ -69,6 +70,7 @@ export default function RegisterParcelPage() {
   const [submitError, setSubmitError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [createdParcel, setCreatedParcel] = useState(null);
+  const [isWaybillOpen, setIsWaybillOpen] = useState(false);
 
   const handleChange = (field) => (e) => {
     const value = e.target.value;
@@ -92,6 +94,7 @@ export default function RegisterParcelPage() {
   };
 
   const handleRegisterAnother = () => {
+    setIsWaybillOpen(false);
     setCreatedParcel(null);
     handleReset();
   };
@@ -128,6 +131,7 @@ export default function RegisterParcelPage() {
     try {
       const created = await createParcel(payload);
       setCreatedParcel(created);
+      setIsWaybillOpen(true);
     } catch (err) {
       if (err?.fieldErrors) {
         setFieldErrors(err.fieldErrors);
@@ -162,6 +166,12 @@ export default function RegisterParcelPage() {
         <RegistrationSuccessCard
           parcel={createdParcel}
           onRegisterAnother={handleRegisterAnother}
+          onOpenWaybill={() => setIsWaybillOpen(true)}
+        />
+        <WaybillModal
+          parcel={createdParcel}
+          isOpen={isWaybillOpen}
+          onClose={() => setIsWaybillOpen(false)}
         />
       </div>
     );

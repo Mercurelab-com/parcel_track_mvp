@@ -2,10 +2,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health, parcels, pilot_requests, settings as settings_routes, support
+from app.api.routes import (
+    health,
+    manifests,
+    parcels,
+    pilot_requests,
+    settings as settings_routes,
+    support,
+)
 from app.core.config import settings
 from app.db.base import Base
-from app.db.database import engine
+from app.db.database import engine, ensure_schema_migrations
 import app.models  # Ensures all models are registered with Base.metadata before create_all
 
 
@@ -13,6 +20,8 @@ import app.models  # Ensures all models are registered with Base.metadata before
 async def lifespan(app: FastAPI):
     # Startup: create database tables automatically if they do not exist
     Base.metadata.create_all(bind=engine)
+    # Safely add additive columns (e.g., parcels.manifest_id) on existing DBs
+    ensure_schema_migrations(engine)
     yield
     # Shutdown logic
 
@@ -43,3 +52,4 @@ app.include_router(parcels.router, prefix=settings.API_PREFIX)
 app.include_router(pilot_requests.router, prefix="/api/v1/public")
 app.include_router(settings_routes.router, prefix="/api/v1")
 app.include_router(support.router, prefix="/api/v1")
+app.include_router(manifests.router, prefix="/api/v1")
