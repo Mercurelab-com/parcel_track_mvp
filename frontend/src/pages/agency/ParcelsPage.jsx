@@ -15,16 +15,17 @@ import StatusBadge from '../../components/common/StatusBadge';
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import { listParcels } from '../../services/parcelService';
 import { formatDateTime } from '../../utils/date';
+import { useAgencySettings } from '../../context/AgencySettingsContext';
 
-const STATUS_FILTERS = [
-  { key: 'ALL', label: 'All' },
-  { key: 'REGISTERED', label: 'Registered' },
-  { key: 'IN_TRANSIT', label: 'In Transit' },
-  { key: 'ARRIVED', label: 'Arrived' },
-  { key: 'COLLECTED', label: 'Collected' },
+const STATUS_FILTER_KEYS = [
+  { key: 'ALL', labelKey: 'parcels.filterAll' },
+  { key: 'REGISTERED', labelKey: 'parcels.filterRegistered' },
+  { key: 'IN_TRANSIT', labelKey: 'parcels.filterInTransit' },
+  { key: 'ARRIVED', labelKey: 'parcels.filterArrived' },
+  { key: 'COLLECTED', labelKey: 'parcels.filterCollected' },
 ];
 
-const VALID_STATUS_KEYS = new Set(STATUS_FILTERS.map((f) => f.key));
+const VALID_STATUS_KEYS = new Set(STATUS_FILTER_KEYS.map((f) => f.key));
 
 function classifyError(err) {
   return {
@@ -42,6 +43,7 @@ function classifyError(err) {
 export default function ParcelsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { t } = useAgencySettings();
 
   const initialStatusParam = (searchParams.get('status') || 'ALL').toUpperCase().trim();
   const initialStatus = VALID_STATUS_KEYS.has(initialStatusParam)
@@ -179,13 +181,13 @@ export default function ParcelsPage() {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 font-semibold text-[11px] tracking-wider uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
-            Consignment Manifest
+            {t('parcels.eyebrow')}
           </div>
           <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Parcels Management
+            {t('parcels.title')}
           </h1>
           <p className="text-sm text-slate-500">
-            Search, filter, and inspect all registered parcels across agency corridors.
+            {t('parcels.subtitle')}
           </p>
         </div>
 
@@ -197,7 +199,7 @@ export default function ParcelsPage() {
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
+            <span>{t('dashboard.refresh')}</span>
           </button>
 
           <Link
@@ -205,7 +207,7 @@ export default function ParcelsPage() {
             className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
           >
             <PackagePlus className="w-4 h-4" />
-            <span>Register New Parcel</span>
+            <span>{t('dashboard.registerNew')}</span>
           </Link>
         </div>
       </section>
@@ -232,7 +234,7 @@ export default function ParcelsPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by tracking ID, origin, destination, description, sender, or recipient..."
+              placeholder={t('parcels.searchPlaceholder')}
               aria-label="Search parcels"
               className="w-full h-10 pl-9 pr-9 rounded-lg bg-slate-50 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 focus:bg-white transition-all"
             />
@@ -272,7 +274,7 @@ export default function ParcelsPage() {
           aria-label="Filter parcels by status"
           className="flex items-center gap-2 flex-wrap pt-1"
         >
-          {STATUS_FILTERS.map((pill) => {
+          {STATUS_FILTER_KEYS.map((pill) => {
             const isActive = statusFilter === pill.key;
             const count = statusCounts[pill.key] ?? 0;
 
@@ -289,7 +291,7 @@ export default function ParcelsPage() {
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:text-[#0F172A] hover:bg-slate-100'
                 }`}
               >
-                <span>{pill.label}</span>
+                <span>{t(pill.labelKey)}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono tabular-nums ${
                     isActive

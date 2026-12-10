@@ -13,6 +13,7 @@ import {
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import RegistrationSuccessCard from '../../components/agency/RegistrationSuccessCard';
 import { createParcel } from '../../services/parcelService';
+import { useAgencySettings } from '../../context/AgencySettingsContext';
 
 const INITIAL_FORM = {
   sender_name: '',
@@ -34,17 +35,13 @@ const FIELD_LIMITS = {
   description: { label: 'Parcel description', max: 255 },
 };
 
-const SUGGESTED_BRANCHES = [
+const FALLBACK_BRANCHES = [
+  'Bamenda',
   'Douala',
   'Yaoundé',
-  'Bamenda',
   'Bafoussam',
   'Buea',
   'Limbe',
-  'Ngaoundéré',
-  'Garoua',
-  'Kribi',
-  'Ebolowa',
 ];
 
 function validateForm(values) {
@@ -61,6 +58,12 @@ function validateForm(values) {
 }
 
 export default function RegisterParcelPage() {
+  const { settings, t } = useAgencySettings();
+  const activeBranches =
+    Array.isArray(settings.active_cities) && settings.active_cities.length > 0
+      ? settings.active_cities
+      : FALLBACK_BRANCHES;
+
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState(null);
@@ -174,13 +177,13 @@ export default function RegisterParcelPage() {
             className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-500 hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Parcels</span>
+            <span>{t('register.backToParcels')}</span>
           </Link>
           <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Register New Parcel
+            {t('register.title')}
           </h1>
           <p className="text-sm text-slate-500">
-            Record sender, recipient, route, and package contents to issue a tracking code.
+            {t('register.subtitle')}
           </p>
         </div>
 
@@ -200,9 +203,9 @@ export default function RegisterParcelPage() {
           <div className="bg-surface p-5 sm:p-6 rounded-[8px] border border-border shadow-2xs space-y-4">
             <div className="pb-3 border-b border-border/80 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-primary">Sender Details</h2>
+                <h2 className="text-base font-bold text-primary">{t('register.senderSection')}</h2>
                 <p className="text-xs text-text-muted mt-0.5">
-                  Consignor depositing the parcel
+                  {t('register.senderSectionSub')}
                 </p>
               </div>
               <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">
@@ -215,7 +218,7 @@ export default function RegisterParcelPage() {
                 htmlFor="sender_name"
                 className="text-xs font-semibold text-primary block"
               >
-                Sender Full Name <span className="text-red-600">*</span>
+                {t('register.senderName')} <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -242,7 +245,7 @@ export default function RegisterParcelPage() {
                 htmlFor="sender_phone"
                 className="text-xs font-semibold text-primary block"
               >
-                Sender Phone <span className="text-red-600">*</span>
+                {t('register.senderPhone')} <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -269,9 +272,9 @@ export default function RegisterParcelPage() {
           <div className="bg-surface p-5 sm:p-6 rounded-[8px] border border-border shadow-2xs space-y-4">
             <div className="pb-3 border-b border-border/80 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-primary">Recipient Details</h2>
+                <h2 className="text-base font-bold text-primary">{t('register.recipientSection')}</h2>
                 <p className="text-xs text-text-muted mt-0.5">
-                  Consignee collecting at destination
+                  {t('register.recipientSectionSub')}
                 </p>
               </div>
               <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">
@@ -284,7 +287,7 @@ export default function RegisterParcelPage() {
                 htmlFor="recipient_name"
                 className="text-xs font-semibold text-primary block"
               >
-                Recipient Full Name <span className="text-red-600">*</span>
+                {t('register.recipientName')} <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -311,7 +314,7 @@ export default function RegisterParcelPage() {
                 htmlFor="recipient_phone"
                 className="text-xs font-semibold text-primary block"
               >
-                Recipient Phone <span className="text-red-600">*</span>
+                {t('register.recipientPhone')} <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -340,10 +343,10 @@ export default function RegisterParcelPage() {
           <div className="pb-3 border-b border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-primary">
-                Route &amp; Consignment Details
+                {t('register.routeSection')}
               </h2>
               <p className="text-xs text-text-muted mt-0.5">
-                Specify origin branch, destination branch, and package contents
+                {t('register.routeSectionSub')}
               </p>
             </div>
             {(formData.origin.trim() || formData.destination.trim()) && (
@@ -356,7 +359,7 @@ export default function RegisterParcelPage() {
           </div>
 
           <datalist id="agency-branch-suggestions">
-            {SUGGESTED_BRANCHES.map((branch) => (
+            {activeBranches.map((branch) => (
               <option key={branch} value={branch} />
             ))}
           </datalist>
@@ -364,7 +367,7 @@ export default function RegisterParcelPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label htmlFor="origin" className="text-xs font-semibold text-primary block">
-                Origin Branch / City <span className="text-red-600">*</span>
+                {t('register.originLabel')} <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" />
@@ -378,9 +381,35 @@ export default function RegisterParcelPage() {
                   disabled={isSubmitting}
                   value={formData.origin}
                   onChange={handleChange('origin')}
-                  placeholder="e.g., Douala"
+                  placeholder={`e.g., ${activeBranches[0] || 'Douala'}`}
                   className={`${inputClass('origin')} pl-9 pr-3`}
                 />
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {activeBranches.slice(0, 6).map((city) => (
+                  <button
+                    key={`origin-${city}`}
+                    type="button"
+                    disabled={isSubmitting}
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, origin: city }));
+                      if (fieldErrors.origin) {
+                        setFieldErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.origin;
+                          return next;
+                        });
+                      }
+                    }}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                      formData.origin.trim().toLowerCase() === city.toLowerCase()
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'
+                    }`}
+                  >
+                    {city}
+                  </button>
+                ))}
               </div>
               {fieldErrors.origin && (
                 <p className="text-xs text-red-600">{fieldErrors.origin}</p>
@@ -392,7 +421,7 @@ export default function RegisterParcelPage() {
                 htmlFor="destination"
                 className="text-xs font-semibold text-primary block"
               >
-                Destination Branch / City <span className="text-red-600">*</span>
+                {t('register.destinationLabel')} <span className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-indigo-600 pointer-events-none" />
@@ -406,9 +435,35 @@ export default function RegisterParcelPage() {
                   disabled={isSubmitting}
                   value={formData.destination}
                   onChange={handleChange('destination')}
-                  placeholder="e.g., Bamenda"
+                  placeholder={`e.g., ${activeBranches[1] || 'Bamenda'}`}
                   className={`${inputClass('destination')} pl-9 pr-3`}
                 />
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {activeBranches.slice(0, 6).map((city) => (
+                  <button
+                    key={`dest-${city}`}
+                    type="button"
+                    disabled={isSubmitting}
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, destination: city }));
+                      if (fieldErrors.destination) {
+                        setFieldErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.destination;
+                          return next;
+                        });
+                      }
+                    }}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                      formData.destination.trim().toLowerCase() === city.toLowerCase()
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'
+                    }`}
+                  >
+                    {city}
+                  </button>
+                ))}
               </div>
               {fieldErrors.destination && (
                 <p className="text-xs text-red-600">{fieldErrors.destination}</p>
@@ -424,7 +479,7 @@ export default function RegisterParcelPage() {
               >
                 <FileText className="w-3.5 h-3.5 text-text-muted" />
                 <span>
-                  Package Description <span className="text-red-600">*</span>
+                  {t('register.descriptionLabel')} <span className="text-red-600">*</span>
                 </span>
               </label>
               <span className="text-[11px] font-mono text-text-muted tabular-nums">
@@ -466,7 +521,7 @@ export default function RegisterParcelPage() {
               disabled={isSubmitting}
               className="h-10 px-4 rounded-[4px] bg-surface text-text-main border border-border text-xs font-semibold hover:bg-surface-low transition-colors cursor-pointer disabled:opacity-50"
             >
-              Clear Form
+              {t('register.clearForm')}
             </button>
 
             <button
@@ -477,12 +532,12 @@ export default function RegisterParcelPage() {
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Registering Parcel...</span>
+                  <span>{t('register.submitting')}</span>
                 </>
               ) : (
                 <>
                   <PackagePlus className="w-4 h-4" />
-                  <span>Register Parcel</span>
+                  <span>{t('register.submit')}</span>
                 </>
               )}
             </button>

@@ -18,6 +18,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import { getDashboardStats, listParcels } from '../../services/parcelService';
 import { formatDateTime } from '../../utils/date';
+import { useAgencySettings } from '../../context/AgencySettingsContext';
 
 const RECENT_PARCELS_LIMIT = 8;
 
@@ -36,6 +37,7 @@ function classifyError(err) {
 
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const { t } = useAgencySettings();
 
   const [stats, setStats] = useState(null);
   const [parcels, setParcels] = useState([]);
@@ -92,45 +94,45 @@ export default function DashboardPage() {
   const kpiCards = [
     {
       key: 'total',
-      label: 'Total Parcels',
+      label: t('dashboard.kpi.total'),
       value: stats?.total ?? 0,
-      subtitle: 'All logged consignments',
+      subtitle: t('dashboard.kpi.totalSub'),
       icon: Package,
       iconBg: 'bg-indigo-50 text-indigo-600 border border-indigo-100',
       to: '/parcels',
     },
     {
       key: 'registered',
-      label: 'Registered',
+      label: t('dashboard.kpi.registered'),
       value: stats?.registered ?? 0,
-      subtitle: 'Awaiting dispatch',
+      subtitle: t('dashboard.kpi.registeredSub'),
       icon: ClipboardList,
       iconBg: 'bg-slate-100 text-slate-600 border border-slate-200',
       to: '/parcels?status=REGISTERED',
     },
     {
       key: 'in_transit',
-      label: 'In Transit',
+      label: t('dashboard.kpi.inTransit'),
       value: stats?.in_transit ?? 0,
-      subtitle: 'Moving between hubs',
+      subtitle: t('dashboard.kpi.inTransitSub'),
       icon: Truck,
       iconBg: 'bg-sky-50 text-sky-600 border border-sky-100',
       to: '/parcels?status=IN_TRANSIT',
     },
     {
       key: 'arrived',
-      label: 'Arrived',
+      label: t('dashboard.kpi.arrived'),
       value: stats?.arrived ?? 0,
-      subtitle: 'Ready for collection',
+      subtitle: t('dashboard.kpi.arrivedSub'),
       icon: CheckCircle2,
       iconBg: 'bg-emerald-50 text-emerald-600 border border-emerald-100',
       to: '/parcels?status=ARRIVED',
     },
     {
       key: 'collected',
-      label: 'Collected',
+      label: t('dashboard.kpi.collected'),
       value: stats?.collected ?? 0,
-      subtitle: 'Completed handovers',
+      subtitle: t('dashboard.kpi.collectedSub'),
       icon: PackageCheck,
       iconBg: 'bg-indigo-50/70 text-indigo-700 border border-indigo-100',
       to: '/parcels?status=COLLECTED',
@@ -140,25 +142,25 @@ export default function DashboardPage() {
   const lifecycleBreakdown = [
     {
       status: 'REGISTERED',
-      label: 'Registered',
+      label: t('dashboard.kpi.registered'),
       count: stats?.registered ?? 0,
       barColor: 'bg-slate-500',
     },
     {
       status: 'IN_TRANSIT',
-      label: 'In Transit',
+      label: t('dashboard.kpi.inTransit'),
       count: stats?.in_transit ?? 0,
       barColor: 'bg-sky-500',
     },
     {
       status: 'ARRIVED',
-      label: 'Arrived',
+      label: t('dashboard.kpi.arrived'),
       count: stats?.arrived ?? 0,
       barColor: 'bg-emerald-500',
     },
     {
       status: 'COLLECTED',
-      label: 'Collected',
+      label: t('dashboard.kpi.collected'),
       count: stats?.collected ?? 0,
       barColor: 'bg-indigo-600',
     },
@@ -173,13 +175,13 @@ export default function DashboardPage() {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 font-semibold text-[11px] tracking-wider uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
-            Agency Operations Overview
+            {t('dashboard.eyebrow')}
           </div>
           <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">
-            Agency Dashboard
+            {t('dashboard.title')}
           </h1>
           <p className="text-sm text-slate-500">
-            Live parcel counts and recent consignments across agency branches.
+            {t('dashboard.subtitle')}
           </p>
         </div>
 
@@ -191,7 +193,7 @@ export default function DashboardPage() {
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
+            <span>{t('dashboard.refresh')}</span>
           </button>
 
           <Link
@@ -199,7 +201,7 @@ export default function DashboardPage() {
             className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
           >
             <Radar className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Public Tracking</span>
+            <span>{t('dashboard.publicTracking')}</span>
           </Link>
 
           <Link
@@ -207,7 +209,7 @@ export default function DashboardPage() {
             className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm"
           >
             <PackagePlus className="w-4 h-4" />
-            <span>Register New Parcel</span>
+            <span>{t('dashboard.registerNew')}</span>
           </Link>
         </div>
       </section>
@@ -281,9 +283,9 @@ export default function DashboardPage() {
         <div className="xl:col-span-8 bg-surface rounded-[8px] border border-border shadow-2xs overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-primary">Recent Parcels</h2>
+              <h2 className="text-base font-bold text-primary">{t('dashboard.recentTitle')}</h2>
               <p className="text-xs text-text-muted mt-0.5">
-                Latest registered shipments ordered newest first.
+                {t('dashboard.recentSubtitle')}
               </p>
             </div>
 
@@ -291,7 +293,7 @@ export default function DashboardPage() {
               to="/parcels"
               className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-500 hover:underline self-start sm:self-auto"
             >
-              <span>View all parcels</span>
+              <span>{t('dashboard.viewAll')}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -490,9 +492,9 @@ export default function DashboardPage() {
           {/* Quick Actions Panel */}
           <div className="bg-surface p-5 rounded-[8px] border border-border shadow-2xs space-y-4">
             <div>
-              <h2 className="text-base font-bold text-primary">Quick Actions</h2>
+              <h2 className="text-base font-bold text-primary">{t('dashboard.quickActions')}</h2>
               <p className="text-xs text-text-muted mt-0.5">
-                Direct navigation for daily desk operations.
+                {t('dashboard.quickActionsSub')}
               </p>
             </div>
 
@@ -557,9 +559,9 @@ export default function DashboardPage() {
           <div className="bg-surface p-5 rounded-[8px] border border-border shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-primary">Status Breakdown</h2>
+                <h2 className="text-base font-bold text-primary">{t('dashboard.statusBreakdown')}</h2>
                 <p className="text-xs text-text-muted mt-0.5">
-                  Share of total parcels by lifecycle stage.
+                  {t('dashboard.statusBreakdownSub')}
                 </p>
               </div>
               <span className="text-xs font-bold text-primary bg-surface-low px-2 py-0.5 rounded-[4px] border border-border tabular-nums">

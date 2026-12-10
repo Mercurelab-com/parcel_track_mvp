@@ -2,23 +2,30 @@ import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import BrandLogo from '../components/common/BrandLogo';
+import { useAgencySettings } from '../context/AgencySettingsContext';
 
 export default function PublicLayout() {
+  const { settings, t } = useAgencySettings();
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
       {/* Standalone Public Navigation Header */}
       <header className="h-16 border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
-        <div className="flex items-center gap-3">
-          <Link to="/track" className="group">
-            <BrandLogo theme="light" />
+        <div className="flex items-center gap-3 min-w-0">
+          <Link to="/track" className="group min-w-0">
+            <BrandLogo
+              theme="light"
+              agencyName={settings.agency_name}
+              avatarUrl={settings.avatar_url}
+            />
           </Link>
         </div>
 
         {/* Public Navigation Links */}
-        <div className="flex items-center gap-3 sm:gap-6">
+        <div className="flex items-center gap-3 sm:gap-6 flex-shrink-0">
           <nav className="hidden sm:flex items-center gap-4 text-xs font-semibold text-slate-500">
             <Link to="/track" className="text-indigo-600 hover:text-indigo-500 transition-colors">
-              Track Parcel
+              {t('nav.trackParcel')}
             </Link>
           </nav>
 
