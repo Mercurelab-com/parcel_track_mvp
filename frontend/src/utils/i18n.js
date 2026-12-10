@@ -5,6 +5,7 @@ const TRANSLATIONS = {
     'nav.dashboard': 'Dashboard',
     'nav.parcels': 'Parcels',
     'nav.manifests': 'Trip Manifests',
+    'nav.reconciliation': 'Reconciliation',
     'nav.registerParcel': 'Register Parcel',
     'nav.trackParcel': 'Track Parcel',
     'nav.settings': 'Settings',
@@ -18,6 +19,9 @@ const TRANSLATIONS = {
     'topbar.manifestsTitle': 'Trip Manifests',
     'topbar.manifestsSubtitle':
       'Batch load parcels onto coaches, dispatch buses, and confirm arrival.',
+    'topbar.reconciliationTitle': 'Cash Reconciliation',
+    'topbar.reconciliationSubtitle':
+      'Audit daily Cash, MTN MoMo, and Orange Money collections and close branch shifts.',
     'topbar.registerTitle': 'Register Parcel',
     'topbar.registerSubtitle': 'Consignment intake and waybill issuance desk.',
     'topbar.detailsTitle': 'Parcel Details',
@@ -46,6 +50,8 @@ const TRANSLATIONS = {
     'dashboard.kpi.arrivedSub': 'Ready for collection',
     'dashboard.kpi.collected': 'Collected',
     'dashboard.kpi.collectedSub': 'Completed handovers',
+    'dashboard.kpi.revenue': "Today's Revenue",
+    'dashboard.kpi.pendingCollection': 'Pending CoD',
     'dashboard.recentTitle': 'Recent Parcels',
     'dashboard.recentSubtitle': 'Latest registered shipments ordered newest first.',
     'dashboard.viewAll': 'View all parcels',
@@ -159,6 +165,23 @@ const TRANSLATIONS = {
     'manifests.dispatchBtn': 'Dispatch Bus (Mark All In Transit)',
     'manifests.arriveBtn': 'Confirm Bus Arrival (Mark All Arrived)',
     'manifests.printDriverSheet': 'Print Driver Manifest',
+
+    // Reconciliation Page
+    'reconciliation.eyebrow': 'Daily Treasury & Branch Audit',
+    'reconciliation.title': 'Daily Cash Reconciliation',
+    'reconciliation.subtitle':
+      'Compare live system collections across Cash, MTN MoMo, and Orange Money against physical drawer counts.',
+    'reconciliation.cashDrawer': 'Cash Drawer',
+    'reconciliation.mtnMomo': 'MTN MoMo',
+    'reconciliation.orangeMoney': 'Orange Money',
+    'reconciliation.pendingCod': 'Pending Collection',
+    'reconciliation.closeShiftTitle': 'Close Shift & Audit Cash Drawer',
+    'reconciliation.closeShiftSub':
+      'Enter counted drawer cash and verified Mobile Money totals to lock an immutable shift audit record.',
+    'reconciliation.submitShift': 'Close Shift & Record Audit',
+    'reconciliation.historyTitle': 'Shift Audit History',
+    'reconciliation.historySub':
+      'Immutable record of closed desk shifts and cash variance audits.',
   },
   fr: {
     // Navigation & Shell
@@ -166,6 +189,7 @@ const TRANSLATIONS = {
     'nav.dashboard': 'Tableau de bord',
     'nav.parcels': 'Colis',
     'nav.manifests': 'Manifestes de bus',
+    'nav.reconciliation': 'Caisse & Clôture',
     'nav.registerParcel': 'Enregistrer un colis',
     'nav.trackParcel': 'Suivre un colis',
     'nav.settings': 'Paramètres',
@@ -179,6 +203,9 @@ const TRANSLATIONS = {
     'topbar.manifestsTitle': 'Manifestes de bus',
     'topbar.manifestsSubtitle':
       "Groupez les colis par départ, expédiez les bus et confirmez l'arrivée.",
+    'topbar.reconciliationTitle': 'Caisse & Clôture',
+    'topbar.reconciliationSubtitle':
+      'Auditez les encaissements Espèces, MTN MoMo et Orange Money et clôturez la caisse.',
     'topbar.registerTitle': 'Enregistrer un colis',
     'topbar.registerSubtitle': 'Guichet de dépôt et émission du bordereau de suivi.',
     'topbar.detailsTitle': 'Détails du colis',
@@ -209,6 +236,8 @@ const TRANSLATIONS = {
     'dashboard.kpi.arrivedSub': 'Prêts pour le retrait',
     'dashboard.kpi.collected': 'Retirés',
     'dashboard.kpi.collectedSub': 'Remises finalisées',
+    'dashboard.kpi.revenue': 'Recettes du jour',
+    'dashboard.kpi.pendingCollection': 'CoD en attente',
     'dashboard.recentTitle': 'Colis récents',
     'dashboard.recentSubtitle': 'Dernières expéditions enregistrées, du plus récent au plus ancien.',
     'dashboard.viewAll': 'Voir tous les colis',
@@ -327,6 +356,23 @@ const TRANSLATIONS = {
     'manifests.dispatchBtn': 'Expédier le bus (Tout en transit)',
     'manifests.arriveBtn': "Confirmer l'arrivée (Tout arrivé)",
     'manifests.printDriverSheet': 'Imprimer feuille chauffeur',
+
+    // Reconciliation Page
+    'reconciliation.eyebrow': 'Trésorerie & Audit de guichet',
+    'reconciliation.title': 'Clôture de caisse journalière',
+    'reconciliation.subtitle':
+      'Comparez les encaissements système (Espèces, MTN MoMo, Orange Money) avec le comptage physique.',
+    'reconciliation.cashDrawer': 'Caisse espèces',
+    'reconciliation.mtnMomo': 'MTN MoMo',
+    'reconciliation.orangeMoney': 'Orange Money',
+    'reconciliation.pendingCod': 'Paiements en attente',
+    'reconciliation.closeShiftTitle': 'Clôturer la session & Auditer la caisse',
+    'reconciliation.closeShiftSub':
+      'Saisissez les espèces comptées et le solde Mobile Money vérifié pour enregistrer un audit immuable.',
+    'reconciliation.submitShift': 'Clôturer & Enregistrer',
+    'reconciliation.historyTitle': 'Historique des clôtures',
+    'reconciliation.historySub':
+      "Journal immuable des clôtures de caisse et écarts d'agence.",
   },
 };
 

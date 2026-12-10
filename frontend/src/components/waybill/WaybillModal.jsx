@@ -15,6 +15,7 @@ import {
 import StatusBadge from '../common/StatusBadge';
 import { useAgencySettings } from '../../context/AgencySettingsContext';
 import { formatDateTime } from '../../utils/date';
+import { formatXaf, getPaymentMethodLabel } from '../../utils/currency';
 import { generateQrMatrix } from '../../utils/qrCode';
 
 function QrCodeSvg({ value, size = 136, quietZone = 4 }) {
@@ -425,6 +426,80 @@ export default function WaybillModal({ parcel, isOpen, onClose }) {
                 {parcel.description || '—'}
               </p>
             </div>
+
+            {/* Financial Breakdown & Payment Stamp */}
+            {(() => {
+              const shippingFee = Number(parcel.shipping_fee || 0);
+              const codAmount = Number(parcel.cod_amount || 0);
+              const isPaid =
+                parcel.is_paid !== undefined
+                  ? Boolean(parcel.is_paid)
+                  : parcel.payment_timing !== 'PAY_ON_COLLECTION';
+              const isPayOnCollection =
+                !isPaid || parcel.payment_timing === 'PAY_ON_COLLECTION';
+              const balanceDueOnPickup = !isPaid
+                ? shippingFee + codAmount
+                : codAmount;
+              const currency = settings.currency || 'XAF';
+
+              return (
+                <div className="p-3.5 rounded-lg border-2 border-slate-900 bg-white space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Billing &amp; Payment Summary
+                    </span>
+
+                    {isPayOnCollection && !isPaid ? (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded border-2 border-amber-700 bg-amber-50 text-amber-900 font-mono text-[11px] font-extrabold uppercase tracking-wider">
+                        PAY ON COLLECTION
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border-2 border-emerald-700 bg-emerald-50 text-emerald-900 font-mono text-[11px] font-extrabold uppercase tracking-wider">
+                        <span>PAID</span>
+                        <span>&bull;</span>
+                        <span>{getPaymentMethodLabel(parcel.payment_method)}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-1 text-xs border-t border-slate-200 pt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-600">Shipping Fee</span>
+                      <span className="font-mono font-bold text-[#0F172A] tabular-nums text-right">
+                        {formatXaf(shippingFee, currency)}
+                      </span>
+                    </div>
+
+                    {codAmount > 0 && (
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-600">
+                          Cash on Delivery (CoD)
+                        </span>
+                        <span className="font-mono font-bold text-[#0F172A] tabular-nums text-right">
+                          {formatXaf(codAmount, currency)}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-dashed border-slate-300 font-bold">
+                      <span className="text-[#0F172A]">
+                        {balanceDueOnPickup > 0
+                          ? 'Balance Due at Pickup'
+                          : 'Total Paid'}
+                      </span>
+                      <span className="font-mono text-sm font-extrabold text-[#0F172A] tabular-nums text-right">
+                        {formatXaf(
+                          balanceDueOnPickup > 0
+                            ? balanceDueOnPickup
+                            : shippingFee + codAmount,
+                          currency
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Signature & Stamp Lines */}
             <div

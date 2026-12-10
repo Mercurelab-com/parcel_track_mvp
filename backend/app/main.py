@@ -7,6 +7,7 @@ from app.api.routes import (
     manifests,
     parcels,
     pilot_requests,
+    reconciliation,
     settings as settings_routes,
     support,
 )
@@ -53,3 +54,4 @@ app.include_router(pilot_requests.router, prefix="/api/v1/public")
 app.include_router(settings_routes.router, prefix="/api/v1")
 app.include_router(support.router, prefix="/api/v1")
 app.include_router(manifests.router, prefix="/api/v1")
+app.include_router(reconciliation.router, prefix="/api/v1")

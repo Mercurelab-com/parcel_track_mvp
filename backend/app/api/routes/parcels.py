@@ -8,6 +8,7 @@ from app.schemas.parcel import (
     ParcelResponse,
     ParcelStatusUpdate,
     ParcelTrackingResponse,
+    ParcelUpdate,
 )
 from app.services import parcel_service
 
@@ -86,6 +87,26 @@ def update_parcel_status(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(e),
+        )
+
+
+@router.patch(
+    "/{tracking_id}",
+    response_model=ParcelResponse,
+    summary="Update parcel financial or metadata fields",
+)
+def update_parcel_details(
+    tracking_id: str,
+    parcel_update: ParcelUpdate,
+    db: Session = Depends(get_db),
+):
+    """Partially update parcel description or financial/payment settlement fields."""
+    try:
+        return parcel_service.update_parcel(db, tracking_id, parcel_update)
+    except parcel_service.ParcelNotFoundError:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Parcel with tracking ID '{tracking_id}' not found",
         )
 
 

@@ -1,4 +1,5 @@
 import logging
+from typing import Optional
 from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.orm import sessionmaker
 
@@ -40,50 +41,77 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 def ensure_schema_migrations(target_engine=engine) -> None:
     """Safely apply lightweight additive column migrations on SQLite/PostgreSQL.
 
-    Ensures existing databases created prior to TripManifest support receive
-    the nullable `parcels.manifest_id` foreign key column and index without
-    requiring manual DDL or destructive resets.
+    Ensures existing databases created prior to TripManifest or Financial Tracking
+    support receive any missing additive columns and indexes on startup without
+    destructive resets.
     """
     inspector = inspect(target_engine)
     if not inspector.has_table("parcels"):
         return
 
     existing_columns = {col["name"] for col in inspector.get_columns("parcels")}
-    if "manifest_id" in existing_columns:
+    dialect_name = target_engine.dialect.name
+
+    # Ordered list of (column_name, pg_ddl, sqlite_ddl, optional_index_ddl)
+    parcel_migrations: list[tuple[str, str, str, Optional[str]]] = [
+        (
+            "manifest_id",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS manifest_id INTEGER REFERENCES trip_manifests(id) ON DELETE SET NULL",
+            "ALTER TABLE parcels ADD COLUMN manifest_id INTEGER REFERENCES trip_manifests(id) ON DELETE SET NULL",
+            "CREATE INDEX IF NOT EXISTS ix_parcels_manifest_id ON parcels (manifest_id)",
+        ),
+        (
+            "shipping_fee",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS shipping_fee DOUBLE PRECISION NOT NULL DEFAULT 0.0",
+            "ALTER TABLE parcels ADD COLUMN shipping_fee REAL NOT NULL DEFAULT 0.0",
+            None,
+        ),
+        (
+            "cod_amount",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS cod_amount DOUBLE PRECISION NOT NULL DEFAULT 0.0",
+            "ALTER TABLE parcels ADD COLUMN cod_amount REAL NOT NULL DEFAULT 0.0",
+            None,
+        ),
+        (
+            "payment_timing",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS payment_timing VARCHAR(30) NOT NULL DEFAULT 'PAID_AT_ORIGIN'",
+            "ALTER TABLE parcels ADD COLUMN payment_timing VARCHAR(30) NOT NULL DEFAULT 'PAID_AT_ORIGIN'",
+            None,
+        ),
+        (
+            "payment_method",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS payment_method VARCHAR(30) NOT NULL DEFAULT 'CASH'",
+            "ALTER TABLE parcels ADD COLUMN payment_method VARCHAR(30) NOT NULL DEFAULT 'CASH'",
+            "CREATE INDEX IF NOT EXISTS ix_parcels_payment_method ON parcels (payment_method)",
+        ),
+        (
+            "is_paid",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS is_paid BOOLEAN NOT NULL DEFAULT TRUE",
+            "ALTER TABLE parcels ADD COLUMN is_paid BOOLEAN NOT NULL DEFAULT 1",
+            "CREATE INDEX IF NOT EXISTS ix_parcels_is_paid ON parcels (is_paid)",
+        ),
+        (
+            "paid_branch",
+            "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS paid_branch VARCHAR(150)",
+            "ALTER TABLE parcels ADD COLUMN paid_branch VARCHAR(150)",
+            "CREATE INDEX IF NOT EXISTS ix_parcels_paid_branch ON parcels (paid_branch)",
+        ),
+    ]
+
+    pending = [m for m in parcel_migrations if m[0] not in existing_columns]
+    if not pending:
         return
 
-    dialect_name = target_engine.dialect.name
-    logger.info(
-        "Applying startup schema migration: adding parcels.manifest_id (%s).",
-        dialect_name,
-    )
     with target_engine.begin() as conn:
-        if dialect_name == "postgresql":
-            conn.execute(
-                text(
-                    "ALTER TABLE parcels ADD COLUMN IF NOT EXISTS "
-                    "manifest_id INTEGER REFERENCES trip_manifests(id) ON DELETE SET NULL"
-                )
+        for col_name, pg_ddl, sqlite_ddl, idx_ddl in pending:
+            logger.info(
+                "Applying startup schema migration: adding parcels.%s (%s).",
+                col_name,
+                dialect_name,
             )
-            conn.execute(
-                text(
-                    "CREATE INDEX IF NOT EXISTS ix_parcels_manifest_id "
-                    "ON parcels (manifest_id)"
-                )
-            )
-        else:
-            conn.execute(
-                text(
-                    "ALTER TABLE parcels ADD COLUMN manifest_id INTEGER "
-                    "REFERENCES trip_manifests(id) ON DELETE SET NULL"
-                )
-            )
-            conn.execute(
-                text(
-                    "CREATE INDEX IF NOT EXISTS ix_parcels_manifest_id "
-                    "ON parcels (manifest_id)"
-                )
-            )
+            conn.execute(text(pg_ddl if dialect_name == "postgresql" else sqlite_ddl))
+            if idx_ddl:
+                conn.execute(text(idx_ddl))
 
 
 def get_db():

@@ -13,11 +13,14 @@ import {
   Radar,
   RefreshCw,
   Truck,
+  Wallet,
 } from 'lucide-react';
 import StatusBadge from '../../components/common/StatusBadge';
 import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import { getDashboardStats, listParcels } from '../../services/parcelService';
+import { getReconciliationSummary } from '../../services/reconciliationService';
 import { formatDateTime } from '../../utils/date';
+import { formatXaf } from '../../utils/currency';
 import { useAgencySettings } from '../../context/AgencySettingsContext';
 
 const RECENT_PARCELS_LIMIT = 8;
@@ -37,10 +40,11 @@ function classifyError(err) {
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const { t } = useAgencySettings();
+  const { settings, t } = useAgencySettings();
 
   const [stats, setStats] = useState(null);
   const [parcels, setParcels] = useState([]);
+  const [revenueSummary, setRevenueSummary] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState(null);
@@ -55,12 +59,14 @@ export default function DashboardPage() {
     setError(null);
 
     try {
-      const [statsData, parcelsData] = await Promise.all([
+      const [statsData, parcelsData, reconData] = await Promise.all([
         getDashboardStats(),
         listParcels(),
+        getReconciliationSummary().catch(() => null),
       ]);
       setStats(statsData);
       setParcels(Array.isArray(parcelsData) ? parcelsData : []);
+      setRevenueSummary(reconData);
     } catch (err) {
       setError(classifyError(err));
     } finally {
@@ -92,6 +98,22 @@ export default function DashboardPage() {
   const recentParcels = parcels.slice(0, RECENT_PARCELS_LIMIT);
 
   const kpiCards = [
+    {
+      key: 'revenue',
+      label: t('dashboard.kpi.revenue'),
+      value: formatXaf(
+        revenueSummary?.total_revenue_xaf ?? 0,
+        settings.currency
+      ),
+      subtitle: `${t('dashboard.kpi.pendingCollection')}: ${formatXaf(
+        revenueSummary?.uncollected_cod_xaf ?? 0,
+        settings.currency
+      )}`,
+      icon: Wallet,
+      iconBg: 'bg-emerald-50 text-emerald-600 border border-emerald-200',
+      to: '/reconciliation',
+      isCurrency: true,
+    },
     {
       key: 'total',
       label: t('dashboard.kpi.total'),
@@ -226,8 +248,8 @@ export default function DashboardPage() {
       {/* KPI Summary Cards */}
       <section aria-label="Parcel Status Summary">
         {isLoading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
-            {Array.from({ length: 5 }).map((_, idx) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
+            {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
                 className="bg-surface p-5 rounded-[8px] border border-border shadow-2xs space-y-4 animate-pulse"
@@ -244,14 +266,18 @@ export default function DashboardPage() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
             {kpiCards.map((card) => {
               const Icon = card.icon;
               return (
                 <Link
                   key={card.key}
                   to={card.to}
-                  className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs hover:border-indigo-300 hover:shadow-xs transition-all flex flex-col justify-between group"
+                  className={`bg-white p-5 rounded-xl border shadow-2xs hover:border-indigo-300 hover:shadow-xs transition-all flex flex-col justify-between group ${
+                    card.isCurrency
+                      ? 'border-emerald-200/90 bg-gradient-to-br from-white to-emerald-50/30'
+                      : 'border-slate-200'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -265,10 +291,25 @@ export default function DashboardPage() {
                   </div>
 
                   <div className="mt-4">
-                    <div className="font-display text-3xl font-bold text-[#0F172A] tracking-tight tabular-nums">
+                    <div
+                      className={`font-bold text-[#0F172A] tracking-tight tabular-nums ${
+                        card.isCurrency
+                          ? 'font-mono text-xl sm:text-2xl text-emerald-800'
+                          : 'font-display text-3xl'
+                      }`}
+                    >
                       {error && !stats ? '—' : card.value}
                     </div>
-                    <p className="text-xs text-slate-500 mt-1">{card.subtitle}</p>
+                    <p
+                      className={`text-xs mt-1 truncate ${
+                        card.isCurrency
+                          ? 'font-mono text-[11px] text-amber-700 font-medium'
+                          : 'text-slate-500'
+                      }`}
+                      title={card.subtitle}
+                    >
+                      {card.subtitle}
+                    </p>
                   </div>
                 </Link>
               );

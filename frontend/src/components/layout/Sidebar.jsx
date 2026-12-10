@@ -8,6 +8,7 @@ import {
   Radar,
   Settings,
   LifeBuoy,
+  Wallet,
   X,
 } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
@@ -103,6 +104,11 @@ export default function Sidebar({ isOpen, onClose }) {
             <NavLink to="/parcels/new" className={navLinkClass} onClick={onClose}>
               <PackagePlus className="w-4 h-4 flex-shrink-0" />
               <span>{t('nav.registerParcel')}</span>
+            </NavLink>
+
+            <NavLink to="/reconciliation" className={navLinkClass} onClick={onClose}>
+              <Wallet className="w-4 h-4 flex-shrink-0" />
+              <span>{t('nav.reconciliation')}</span>
             </NavLink>
 
             <NavLink to="/track" className={navLinkClass} onClick={onClose}>

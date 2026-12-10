@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql import true
 
 from app.db.base import Base
 
@@ -29,6 +30,32 @@ class Parcel(Base):
         nullable=True,
         index=True,
     )
+
+    # Financial & Payment Tracking (XAF)
+    shipping_fee = Column(Float, default=0.0, server_default="0.0", nullable=False)
+    cod_amount = Column(Float, default=0.0, server_default="0.0", nullable=False)
+    payment_timing = Column(
+        String(30),
+        default="PAID_AT_ORIGIN",
+        server_default="PAID_AT_ORIGIN",
+        nullable=False,
+    )
+    payment_method = Column(
+        String(30),
+        default="CASH",
+        server_default="CASH",
+        index=True,
+        nullable=False,
+    )
+    is_paid = Column(
+        Boolean,
+        default=True,
+        server_default=true(),
+        index=True,
+        nullable=False,
+    )
+    paid_branch = Column(String(150), nullable=True, index=True)
+
     created_at = Column(DateTime, default=utc_now, nullable=False)
     updated_at = Column(
         DateTime,

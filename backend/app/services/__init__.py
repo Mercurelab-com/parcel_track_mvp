@@ -18,9 +18,15 @@ from app.services.parcel_service import (
     get_dashboard_stats,
     get_parcel_by_tracking_id,
     get_parcels,
+    update_parcel,
     update_parcel_status,
 )
 from app.services.pilot_request_service import create_pilot_request
+from app.services.reconciliation_service import (
+    close_shift_reconciliation,
+    get_reconciliation_summary,
+    list_shift_reconciliations,
+)
 from app.services.support_ticket_service import create_support_ticket
 from app.services.telegram_service import (
     format_pilot_request_markdown,
@@ -47,9 +53,13 @@ __all__ = [
     "create_parcel",
     "get_parcels",
     "get_parcel_by_tracking_id",
+    "update_parcel",
     "update_parcel_status",
     "get_dashboard_stats",
     "create_pilot_request",
+    "get_reconciliation_summary",
+    "list_shift_reconciliations",
+    "close_shift_reconciliation",
     "create_support_ticket",
     "format_pilot_request_markdown",
     "format_support_ticket_markdown",

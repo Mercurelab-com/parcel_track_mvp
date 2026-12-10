@@ -28,6 +28,12 @@ class ManifestParcelOut(BaseModel):
     description: str
     status: str
     manifest_id: Optional[int] = None
+    shipping_fee: float = 0.0
+    cod_amount: float = 0.0
+    payment_timing: str = "PAID_AT_ORIGIN"
+    payment_method: str = "CASH"
+    is_paid: bool = True
+    paid_branch: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 

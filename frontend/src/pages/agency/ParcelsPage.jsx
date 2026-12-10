@@ -17,6 +17,7 @@ import ApiErrorBanner from '../../components/common/ApiErrorBanner';
 import WaybillModal from '../../components/waybill/WaybillModal';
 import { listParcels } from '../../services/parcelService';
 import { formatDateTime } from '../../utils/date';
+import { formatXaf, getPaymentMethodLabel } from '../../utils/currency';
 import { useAgencySettings } from '../../context/AgencySettingsContext';
 
 const STATUS_FILTER_KEYS = [
@@ -45,7 +46,7 @@ function classifyError(err) {
 export default function ParcelsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { t } = useAgencySettings();
+  const { settings, t } = useAgencySettings();
 
   const initialStatusParam = (searchParams.get('status') || 'ALL').toUpperCase().trim();
   const initialStatus = VALID_STATUS_KEYS.has(initialStatusParam)
@@ -390,6 +391,7 @@ export default function ParcelsPage() {
                     <th className="py-3 px-4" scope="col">Description</th>
                     <th className="py-3 px-4" scope="col">Sender</th>
                     <th className="py-3 px-4" scope="col">Recipient</th>
+                    <th className="py-3 px-4 text-right" scope="col">Fee / Payment</th>
                     <th className="py-3 px-4" scope="col">Status</th>
                     <th className="py-3 px-4" scope="col">Timestamps</th>
                     <th className="py-3 px-4 text-right" scope="col">Action</th>
@@ -471,6 +473,30 @@ export default function ParcelsPage() {
                           <span className="text-[11px] font-mono text-text-muted tabular-nums">
                             {parcel.recipient_phone}
                           </span>
+                        </div>
+                      </td>
+
+                      {/* Fee / Payment */}
+                      <td className="py-3.5 px-4 whitespace-nowrap text-right">
+                        <div className="flex flex-col items-end gap-0.5">
+                          <span className="font-mono font-bold text-[#0F172A] tabular-nums">
+                            {formatXaf(parcel.shipping_fee, settings.currency)}
+                          </span>
+                          {Number(parcel.cod_amount || 0) > 0 && (
+                            <span className="font-mono text-[10px] font-semibold text-indigo-700 tabular-nums">
+                              CoD: {formatXaf(parcel.cod_amount, settings.currency)}
+                            </span>
+                          )}
+                          {parcel.is_paid === false ||
+                          parcel.payment_timing === 'PAY_ON_COLLECTION' ? (
+                            <span className="inline-flex px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase tracking-wide">
+                              Pay on Collection
+                            </span>
+                          ) : (
+                            <span className="inline-flex px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-wide">
+                              Paid &bull; {getPaymentMethodLabel(parcel.payment_method)}
+                            </span>
+                          )}
                         </div>
                       </td>
 
@@ -560,6 +586,29 @@ export default function ParcelsPage() {
                   </div>
 
                   <p className="text-xs text-text-main">{parcel.description}</p>
+
+                  <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {parcel.is_paid === false ||
+                      parcel.payment_timing === 'PAY_ON_COLLECTION' ? (
+                        <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold uppercase">
+                          Pay on Collection
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase">
+                          Paid &bull; {getPaymentMethodLabel(parcel.payment_method)}
+                        </span>
+                      )}
+                      {Number(parcel.cod_amount || 0) > 0 && (
+                        <span className="font-mono text-[11px] text-indigo-700 font-semibold tabular-nums">
+                          CoD: {formatXaf(parcel.cod_amount, settings.currency)}
+                        </span>
+                      )}
+                    </div>
+                    <span className="font-mono font-bold text-[#0F172A] tabular-nums">
+                      {formatXaf(parcel.shipping_fee, settings.currency)}
+                    </span>
+                  </div>
 
                   <div className="grid grid-cols-2 gap-2 p-2.5 rounded-[4px] bg-surface-low border border-border/60 text-[11px]">
                     <div className="min-w-0">

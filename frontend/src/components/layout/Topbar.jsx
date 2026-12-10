@@ -27,6 +27,12 @@ export default function Topbar({ onToggleSidebar }) {
         subtitle: t('topbar.manifestsSubtitle'),
       };
     }
+    if (path === '/reconciliation') {
+      return {
+        title: t('topbar.reconciliationTitle'),
+        subtitle: t('topbar.reconciliationSubtitle'),
+      };
+    }
     if (path === '/parcels/new') {
       return {
         title: t('topbar.registerTitle'),

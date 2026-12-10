@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.models.parcel import Parcel
 from app.models.parcel_status_history import ParcelStatusHistory
-from app.schemas.parcel import ParcelCreate, ParcelStatusUpdate
+from app.schemas.parcel import ParcelCreate, ParcelStatusUpdate, ParcelUpdate
 from app.services.tracking_service import generate_unique_tracking_id
 
 
@@ -44,7 +44,32 @@ def create_parcel(db: Session, parcel_in: ParcelCreate) -> Parcel:
     tracking_id = generate_unique_tracking_id(db, parcel_in.destination)
     now = utc_now()
 
-    # Instantiate parcel with default status REGISTERED
+    payment_timing = (
+        parcel_in.payment_timing.value
+        if hasattr(parcel_in.payment_timing, "value")
+        else str(parcel_in.payment_timing)
+    )
+    payment_method = (
+        parcel_in.payment_method.value
+        if hasattr(parcel_in.payment_method, "value")
+        else str(parcel_in.payment_method)
+    )
+
+    if parcel_in.is_paid is not None:
+        is_paid = bool(parcel_in.is_paid)
+    else:
+        is_paid = (
+            payment_timing != "PAY_ON_COLLECTION" and payment_method != "UNPAID"
+        )
+
+    if not is_paid and payment_method != "UNPAID":
+        payment_method = "UNPAID"
+
+    paid_branch = parcel_in.paid_branch
+    if is_paid and not paid_branch:
+        paid_branch = parcel_in.origin
+
+    # Instantiate parcel with default status REGISTERED and financial details
     parcel = Parcel(
         tracking_id=tracking_id,
         sender_name=parcel_in.sender_name,
@@ -55,6 +80,12 @@ def create_parcel(db: Session, parcel_in: ParcelCreate) -> Parcel:
         destination=parcel_in.destination,
         description=parcel_in.description,
         status="REGISTERED",
+        shipping_fee=float(parcel_in.shipping_fee or 0.0),
+        cod_amount=float(parcel_in.cod_amount or 0.0),
+        payment_timing=payment_timing,
+        payment_method=payment_method,
+        is_paid=is_paid,
+        paid_branch=paid_branch,
         created_at=now,
         updated_at=now,
     )
@@ -150,12 +181,61 @@ def update_parcel_status(
     parcel.status = target_status
     parcel.updated_at = now
 
+    # Apply optional payment settlement fields during status update (e.g., collection)
+    if update_in.payment_method is not None:
+        parcel.payment_method = (
+            update_in.payment_method.value
+            if hasattr(update_in.payment_method, "value")
+            else str(update_in.payment_method)
+        )
+    if update_in.is_paid is not None:
+        parcel.is_paid = bool(update_in.is_paid)
+        if parcel.is_paid and not parcel.paid_branch:
+            parcel.paid_branch = update_in.paid_branch or parcel.destination
+    if update_in.paid_branch is not None:
+        parcel.paid_branch = update_in.paid_branch
+
     new_history = ParcelStatusHistory(
         status=target_status,
         note=update_in.note,
         timestamp=now,
     )
     parcel.status_history.append(new_history)
+
+    try:
+        db.commit()
+        db.refresh(parcel)
+        return parcel
+    except Exception:
+        db.rollback()
+        raise
+
+
+def update_parcel(
+    db: Session, tracking_id: str, update_in: ParcelUpdate
+) -> Parcel:
+    """Apply partial updates to a parcel's description or financial/payment fields."""
+    parcel = get_parcel_by_tracking_id(db, tracking_id)
+    if not parcel:
+        raise ParcelNotFoundError(
+            f"Parcel with tracking ID '{tracking_id}' not found"
+        )
+
+    update_data = update_in.model_dump(exclude_unset=True)
+    for field_name, value in update_data.items():
+        if value is None and field_name != "paid_branch":
+            continue
+        if hasattr(value, "value"):
+            value = value.value
+        setattr(parcel, field_name, value)
+
+    if parcel.is_paid and not parcel.paid_branch:
+        parcel.paid_branch = (
+            parcel.destination
+            if parcel.payment_timing == "PAY_ON_COLLECTION"
+            else parcel.origin
+        )
+    parcel.updated_at = utc_now()
 
     try:
         db.commit()
